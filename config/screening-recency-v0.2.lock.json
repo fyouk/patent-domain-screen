@@ -2,7 +2,7 @@
   "candidate_outputs_observed_before_freeze": false,
   "config_sha256": "08fa64bd3db9efcf826c897ae854127f2c2fd58c9e0c7d6d55b41a335984ef64",
   "frozen_at": "2026-08-09T09:09:19+08:00",
-  "method_sha256": "8cb347bed3107404741e1cfdf49264a832e11b1b5bdad76becca7760df66c731",
+  "method_sha256": "a55e5b861f8aacb90e8c126784363599bfc2543fedd3e2ef6f8f55b50ead727a",
   "method_path": "04-experiment/variants/recency-v0.2/METHOD.md",
   "schema_version": 1,
   "spec_version": "recency-v0.2",
