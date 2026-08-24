@@ -20,6 +20,7 @@ The CNIPA acquisition and migration material is retained only as public method/s
 - `04-experiment/test/`: unit tests and small test fixtures.
 - `04-experiment/variants/`: versioned implementation variants and their tests.
 - `04-experiment/variants/cnipa-portable-v0.1/`: portable source-only refactor of the external CNIPA visible-sequence pilot scripts.
+- `04-experiment/variants/cnipa-preprocess-portable-v0.1/`: read-only source, archive, and multipart safety contracts extracted from the A-package preprocess boundary.
 - `05-writing/`: selected research reports with local machine paths removed.
 - `config/`: frozen screening configuration examples.
 
@@ -35,6 +36,8 @@ PYTHONDONTWRITEBYTECODE=1 uv run python -m unittest discover -s 04-experiment/te
 End-to-end runs that require real patent data are deliberately separate from the public source snapshot. Do not place downloaded source packages, processed tables, or runtime databases under version control.
 
 The CNIPA portable variant can be tested without real data using its synthetic Parquet fixture. It accepts explicit input, citation, and output roots; the original external Data runtime is not required for the unit-test path.
+
+The CNIPA preprocess portable variant is also tested entirely with synthetic ZIP fixtures. Its CLI only inspects source archives and companion layouts; it does not download, normalize, or publish real CNIPA data.
 
 ## Research boundaries
 
