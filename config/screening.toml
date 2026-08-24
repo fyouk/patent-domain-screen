@@ -1,0 +1,32 @@
+[snapshot]
+date = "2024-12-31"
+source_record = "https://zenodo.org/records/15783125"
+
+[universe]
+patent_type = "utility"
+exclude_withdrawn = true
+origin_clock = "filing_date"
+
+[origin]
+start = "2015-01-01"
+end = "2019-12-31"
+
+[scale]
+min_domain_patents = 30
+sensitivity_domain_patents = [20, 50, 100]
+min_follow_on_patents = 20
+
+[component_maturity]
+min_prior_years = 5
+min_prior_patents = 50
+
+[citation]
+window_years = 3
+min_window_eligible_patents = 15
+max_median_forward_citations = 1.0
+min_zero_citation_share = 0.50
+low_percentile = 0.25
+
+[audit]
+shortlist_size = 10
+representative_patents_per_candidate = 12

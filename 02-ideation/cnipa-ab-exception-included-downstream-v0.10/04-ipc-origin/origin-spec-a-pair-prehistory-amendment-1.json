@@ -1,0 +1,53 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m4-origin-spec-a-pair-prehistory-amendment-1",
+  "task_id": "task-id-placeholder",
+  "contract_sha256": "3902da000842be357030ee63823f14f8ee15c887741cd6e0eb73c38812e1e8ce",
+  "base_origin_spec_sha256": "5f9004e5dd1dde6fdeaa4afacd3b86f5e9255b5a2326c70c29afe806d60a60e3",
+  "input_binding_amendment_sha256": "e005e39f43e6f6d248163a14dfbaff2d3b0694199ccfbd28036689eaf10916e8",
+  "reason": "component-level A dates describe component history but cannot establish pair prehistory unless both IPC components co-occur in the same canonical A publication",
+  "timing": {
+    "independent_review_found_gap_before_formal_release": true,
+    "prior_input_quarantined": true,
+    "formal_parquets_published_before_amendment": 0,
+    "ranking_or_candidate_threshold_change": false
+  },
+  "a_pair_construction": {
+    "source": "M3_CANONICAL_A_AUXILIARY_ONLY",
+    "publication_ipc_key": [
+      "publication_id_standard",
+      "ipc_main_group"
+    ],
+    "within_publication_dedup": true,
+    "unordered_pair_rule": "code_a < code_b",
+    "pair_id_format": "code_a × code_b",
+    "separate_a_documents_containing_only_one_component_form_pair": false,
+    "a_pair_members_may_enter_b_membership_or_scale": false,
+    "a_pair_counts_may_enter_prior_b_grant_counts": false
+  },
+  "required_pair_prehistory_fields": [
+    "earliest_visible_a_pair_filing_date",
+    "earliest_visible_a_pair_package_date",
+    "visible_a_pair_publication_count",
+    "a_pair_preorigin_publication_count",
+    "a_pair_prehistory_status",
+    "a_pair_source_exception_exposure",
+    "a_pair_exception_exposure",
+    "a_pair_coverage_unknown_exposure",
+    "a_pair_publisher_hold_exposure"
+  ],
+  "status_rules": {
+    "A_PAIR_PREHISTORY_COUNTEREVIDENCE_PRESENT": "one or more canonical A publications contain the same unordered pair with valid filing date strictly before the B first-combination event",
+    "NO_A_PAIR_PREHISTORY_OBSERVED": "no strictly earlier same-publication A pair is observed; absence does not prove novelty",
+    "NOT_EVALUABLE": "B pair event time is unavailable or A pair timing evidence is invalid"
+  },
+  "newness_rule": {
+    "positive_a_pair_prehistory_is_counterevidence": true,
+    "absence_of_a_pair_prehistory_proves_novelty": false,
+    "newness_evaluable_pass_allowed_when_positive_a_pair_prehistory_exists": false,
+    "failure_reason": "A_PAIR_PREHISTORY_COUNTEREVIDENCE_PRESENT"
+  },
+  "component_level_a_history_role": "DESCRIPTIVE_COMPONENT_HISTORY_ONLY",
+  "component_level_a_history_alone_refutes_pair_newness": false,
+  "scientific_thresholds_changed": false,
+  "disposition_precedence_changed": false
+}

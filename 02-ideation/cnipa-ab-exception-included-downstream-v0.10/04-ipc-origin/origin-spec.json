@@ -1,0 +1,181 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m4-origin-spec-1",
+  "version": "v0.10",
+  "stage": "M4_IPC_ORIGIN_VERSION_IDENTIFIABILITY",
+  "task_id": "task-id-placeholder",
+  "contract_sha256": "3902da000842be357030ee63823f14f8ee15c887741cd6e0eb73c38812e1e8ce",
+  "frozen_before_pair_results": true,
+  "objective": "BUILD_AUDITABLE_IPC_ROLE_HISTORY_ORIGIN_AND_VERSION_EVIDENCE_WITHOUT_SCREENING_OR_CANDIDATE_PROMOTION",
+  "upstream": {
+    "m3_task_id": "task-id-placeholder",
+    "m3_receipt_id": "task-id-placeholder",
+    "m3_receipt_sha256": "16cf6995f4133dd1c79712cd766c60ec943d45b50f9dcb49c558c3a6e76d40bf",
+    "m3_contract_sha256": "4638a272f3e7e8ad10097a05b3250a31ae9cd1d4f003acff5e82a0025dd25fa8",
+    "m3_mapping_run_manifest_sha256": "0230e83dff5cbaf856e743a610956a9e195cd32b2765c6bc18b22f3b0c53c666",
+    "m3_mapping_audit_sha256": "6a236a45d7676f31f8379ee1bb1741ed02fe6e607e661449dc7b86fd32d8bfab",
+    "m3_evidence_manifest_sha256": "35ea4d53915d90aef0ec246ab05b7b1aa1c43cdac4cba7eb4f8b601729c9fabe",
+    "m0_method_contract_sha256": "4c57edf7dee8f9482660e9c48d90c9a21643e0563069747abc33367aa4337ac2"
+  },
+  "snapshot": {
+    "visible_release_start": "2023-10-03",
+    "visible_release_end": "2025-12-30",
+    "research_snapshot_cutoff": "2025-12-31",
+    "historical_universe_complete": false,
+    "bounded_version": true
+  },
+  "universe": {
+    "B": {
+      "package_count": 229,
+      "role": "EXCLUSIVE_GRANT_RESEARCH_UNIVERSE",
+      "expected_canonical_grants": 2132574
+    },
+    "A": {
+      "package_count": 224,
+      "role": "APPLICATION_TIME_AND_VISIBLE_PREHISTORY_AUXILIARY_ONLY",
+      "expected_canonical_publications": 4307727
+    },
+    "a_may_enter_patent_ipc_pair_history_or_origin_denominator": false,
+    "legacy_109_may_enter_research_denominator": false
+  },
+  "ipc_structure": {
+    "unit": "STRUCTURED_MAIN_GROUP",
+    "construction": "upper(section) + zero_pad_2_ascii_digits(ipc_class) + upper(subclass) + canonical_positive_integer(main_group)",
+    "valid_regex": "^[A-H][0-9]{2}[A-Z][1-9][0-9]{0,3}$",
+    "character_prefix_truncation_allowed": false,
+    "stored_ipc_main_group_must_equal_reconstructed_value": true,
+    "within_b_grant_dedup_key": [
+      "publication_id_standard",
+      "ipc_main_group"
+    ],
+    "invalid_structure_disposition": "IDENTIFIER_HOLD"
+  },
+  "event_time": {
+    "primary": "EARLIEST_VALID_APPLICATION_FILING_DATE",
+    "sources": [
+      "M3_CANONICAL_B_FILING_DATE",
+      "M3_MAPPED_CANONICAL_A_FILING_DATE"
+    ],
+    "selection": "minimum valid filing_date across the canonical B record and its explicit M3 mapping edges",
+    "grant_date_fallback_allowed": false,
+    "publication_date_fallback_allowed": false,
+    "package_date_fallback_allowed": false,
+    "missing_or_invalid_disposition": "IDENTIFIER_HOLD",
+    "conflicting_valid_dates_are_preserved_and_the_minimum_is_used_with_an_explicit_conflict_count": true
+  },
+  "ipc_role": {
+    "observation_key": [
+      "source_record_id",
+      "sequence"
+    ],
+    "raw_unknown_may_be_treated_as_invention_or_main": false,
+    "sequence_one_implies_invention_or_main": false,
+    "classification_data_source_H_implies_invention_information": false,
+    "primary_pair_requires_verified_invention_information_role_for_both_components": true,
+    "role_dispositions": [
+      "VERIFIED_INVENTION_INFORMATION",
+      "VERIFIED_NON_INVENTION_INFORMATION",
+      "KNOWN_INDEXING_SCHEME",
+      "KNOWN_SECONDARY_CLASSIFICATION",
+      "IPC_ROLE_HOLD"
+    ],
+    "prior_v06_rules_are_counterevidence_or_scheme_flags_not_primary_authority": true,
+    "known_non_primary_scheme_flags": [
+      "A01P_SECONDARY_CLASSIFICATION",
+      "G05D101_TO_G05D111_INDEXING"
+    ],
+    "unresolved_role_disposition": "IPC_ROLE_HOLD"
+  },
+  "pair_construction": {
+    "source": "B_PATENT_IPC_ONLY",
+    "pair_order": "LEXICOGRAPHIC_UNORDERED_CODE_A_LT_CODE_B",
+    "member_key": [
+      "pair_id",
+      "publication_id_standard"
+    ],
+    "same_code_pairs_allowed": false,
+    "different_subclass_G6_is_primary_gate": false,
+    "different_subclass_G6_is_sensitivity_flag": true,
+    "structural_pairs_with_unresolved_role_may_enter_annex": true,
+    "structural_pairs_with_unresolved_role_may_enter_primary": false
+  },
+  "component_history": {
+    "clock": "FIRST_COMBINATION_EVENT_TIME",
+    "history_years_min": 5,
+    "prior_b_grants_min_per_component": 50,
+    "prior_count_definition": "distinct canonical B publication_id_standard containing the component with event_time strictly before the pair first-combination event_time",
+    "observable_history_definition": "pair first-combination event_time minus earliest observed component event_time in the frozen B visible lineage",
+    "a_counts_may_satisfy_prior_b_grants": false,
+    "observed_old_filing_dates_in_update_packages_prove_historical_coverage": false,
+    "insufficient_or_left_truncated_history_disposition": "LEFT_TRUNCATED"
+  },
+  "origin": {
+    "first_combination_event": "minimum EARLIEST_VALID_APPLICATION_FILING_DATE among B pair members",
+    "first_visible_in_lineage": "first combination event observed inside the frozen B lineage; not a technology birth date",
+    "first_observed_package_date_is_descriptive_only": true,
+    "recent_origin_start": "2024-07-01",
+    "recent_origin_end": "2025-12-30",
+    "outside_recent_window_when_evaluable": "NEWNESS_EVALUABLE_FAIL",
+    "first_visible_may_replace_five_year_history_or_version_gate": false
+  },
+  "version_concordance": {
+    "authoritative_complete_concordance_required_for_primary": true,
+    "locally_bound_sources": [
+      {
+        "role": "IPC_2024_01_DELTA_ONLY",
+        "path": "06-runtime/recency-v0.2/wipo-2024.01/ipc_concordancelist_20240101.zip",
+        "bytes": 3481,
+        "sha256": "d99bdba4f5484157e01e64f50f4a407c532c606aebba7dee8190f8959e282c5f",
+        "inner_path": "ipc_concordancelist_20240101.xml",
+        "inner_md5": "78d5ad340b5fa42639dd8ca0f164e6d4"
+      }
+    ],
+    "local_2024_delta_proves_full_pre_2023_or_2025_concordance": false,
+    "h10f_h10h_policy": "RECLASSIFICATION_HOLD_UNTIL_AUTHORITATIVE_2025_01_OLD_NEW_CONCORDANCE",
+    "new_or_migrated_code_without_bound_authority": "RECLASSIFICATION_HOLD",
+    "first_visible_after_new_code_activation_may_be_called_technology_origin": false
+  },
+  "pair_dispositions": [
+    "NEWNESS_EVALUABLE_PASS",
+    "NEWNESS_EVALUABLE_FAIL",
+    "LEFT_TRUNCATED",
+    "RECLASSIFICATION_HOLD",
+    "IPC_ROLE_HOLD",
+    "IDENTIFIER_HOLD"
+  ],
+  "disposition_precedence": [
+    "IDENTIFIER_HOLD",
+    "IPC_ROLE_HOLD",
+    "RECLASSIFICATION_HOLD",
+    "LEFT_TRUNCATED",
+    "NEWNESS_EVALUABLE_FAIL",
+    "NEWNESS_EVALUABLE_PASS"
+  ],
+  "all_gate_statuses_are_reported_even_when_an_earlier_precedence_gate_blocks": true,
+  "readiness": {
+    "task_pass_requires_all_structural_pairs_have_one_disposition_and_all_inputs_outputs_conserve": true,
+    "newness_evidence_ready_requires_at_least_one_pair_pass_all_role_history_origin_and_concordance_evaluability_gates": true,
+    "task_pass_may_coexist_with_newness_evidence_ready_false": true,
+    "not_evaluable_may_become_candidate": false,
+    "not_evaluable_may_become_no_candidate": false
+  },
+  "non_goals": [
+    "CITATION_RESOLUTION",
+    "THREE_YEAR_MATURITY",
+    "SCREENING_OR_RANKING",
+    "CANDIDATE_DOMAIN_CLAIM",
+    "FAMILY_OR_PRIORITY_RESOLUTION",
+    "GLOBAL_OR_COMPLETE_CN_HISTORY",
+    "PRODUCTION_AUTHORIZATION"
+  ],
+  "authority": {
+    "raw_published": false,
+    "historical_universe_complete": false,
+    "family_resolution_complete": false,
+    "priority_resolution_complete": false,
+    "citation_resolution_complete": false,
+    "screening_authorized": false,
+    "candidate_domain_claimed": false,
+    "verified_target_domain": false,
+    "production_authorized": false
+  }
+}

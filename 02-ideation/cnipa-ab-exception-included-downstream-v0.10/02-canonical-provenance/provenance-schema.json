@@ -1,0 +1,89 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/provenance-contract-1",
+  "canonical_package_key": "product + '/' + package_date",
+  "canonical_counts": {
+    "A": 224,
+    "B": 229,
+    "total": 453
+  },
+  "canonical_tables": [
+    "documents",
+    "ipc_observations",
+    "citation_observations",
+    "record_status"
+  ],
+  "overlay_schema": [
+    {
+      "name": "source_record_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "source_fragment_sha256",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "source_row_ordinal",
+      "nullable": false,
+      "type": "int64"
+    },
+    {
+      "name": "provenance_dictionary_id",
+      "nullable": false,
+      "type": "string"
+    }
+  ],
+  "overlay_invariants": {
+    "exactly_one_overlay_per_package_table": true,
+    "row_order": "source fragments sorted by manifest order; physical row order within each fragment",
+    "row_count_equals_source_rows": true,
+    "validator_recomputes_all_four_columns": true
+  },
+  "dictionary_required_fields": [
+    "dictionary_id",
+    "canonical_package_id",
+    "product",
+    "package_date",
+    "owner",
+    "m1_disposition",
+    "m1_catalog_locator",
+    "m1_catalog_sha256",
+    "m1_catalog_selector",
+    "raw_identity",
+    "source_evidence",
+    "source_evidence_digest",
+    "source_exception_included",
+    "exception_included",
+    "coverage_unknown",
+    "publisher_index_consistency",
+    "source_release_accepted",
+    "historical_universe_complete",
+    "family_resolution_complete",
+    "verified_target_domain",
+    "production_authorized",
+    "stage_claim_status"
+  ],
+  "a_citation_policy": {
+    "artifact": "schema-valid zero-row Parquet",
+    "required_total_rows_per_package": 0,
+    "status": "NOT_APPLICABLE_A"
+  },
+  "exception_policy": {
+    "count_status": "DECLARED_OBSERVED_MISMATCH",
+    "coverage_unknown": true,
+    "exception_included": true,
+    "publisher_index_consistency": "HOLD",
+    "release_accepted": false,
+    "source_release_accepted": false
+  },
+  "authority": {
+    "candidate_domain_claimed": false,
+    "citation_resolution_complete": false,
+    "family_resolution_complete": false,
+    "historical_universe_complete": false,
+    "production_authorized": false,
+    "screening_authorized": false,
+    "verified_target_domain": false
+  }
+}

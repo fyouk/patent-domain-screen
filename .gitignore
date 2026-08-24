@@ -1,0 +1,36 @@
+# Local data and generated research outputs
+03-data/
+06-runtime/
+04-experiment/output/
+examples/local-data/
+examples/local-runtime/
+
+# Local lifecycle and development state
+.codex/
+.venv/
+.playwright-mcp/
+.ruff_cache/
+__pycache__/
+.DS_Store
+
+# Large or generated data formats
+*.duckdb
+*.parquet
+*.zip
+*.tsv
+*.part
+*.aria2
+*.pyc
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# Local work notes are kept outside the public snapshot
+task_plan.md
+findings.md
+progress.md
+datafindings.md

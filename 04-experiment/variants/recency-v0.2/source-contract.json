@@ -1,0 +1,23 @@
+{
+  "bytes": 372052927,
+  "filename": "g_ipc_at_issue.tsv.zip",
+  "md5": "94e0f0a584595795c9ec28b51064799e",
+  "required_exact_columns": [
+    "patent_id",
+    "ipc_sequence",
+    "classification_level",
+    "section",
+    "ipc_class",
+    "subclass",
+    "main_group",
+    "subgroup",
+    "classification_value",
+    "classification_status",
+    "classification_data_source",
+    "action_date",
+    "ipc_version_indicator"
+  ],
+  "source_manifest": "03-data/raw/patentsview-2024/source-manifest.json",
+  "spec_version": "recency-v0.2",
+  "zip_member": "g_ipc_at_issue.tsv"
+}

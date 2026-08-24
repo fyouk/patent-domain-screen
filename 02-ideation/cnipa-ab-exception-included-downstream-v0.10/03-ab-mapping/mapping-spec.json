@@ -1,0 +1,154 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m3-mapping-spec-1",
+  "task_id": "task-id-placeholder",
+  "contract_sha256": "4638a272f3e7e8ad10097a05b3250a31ae9cd1d4f003acff5e82a0025dd25fa8",
+  "input_snapshot": {
+    "A_packages": 224,
+    "B_packages": 229,
+    "total_packages": 453,
+    "A_document_rows": 4337261,
+    "A_status_rows": 4337266,
+    "B_document_rows": 2424489,
+    "B_status_rows": 2424490,
+    "planned_physical_records": 6761756,
+    "visible_release_end": "2025-12-30",
+    "research_snapshot_cutoff": "2025-12-31",
+    "document_status_fragment_inventory": {
+      "source_fragments": {
+        "A_documents": 3251,
+        "A_status": 3251,
+        "B_documents": 2004,
+        "B_status": 2004,
+        "total": 10510
+      },
+      "overlays": {
+        "A_documents": 224,
+        "A_status": 224,
+        "B_documents": 229,
+        "B_status": 229,
+        "total": 906
+      },
+      "overlay_rows_equal_source_rows": true,
+      "source_fragment_identity_unique": true,
+      "overlay_identity_unique": true
+    },
+    "status_only_records": {
+      "A": 5,
+      "B": 1,
+      "total": 6
+    }
+  },
+  "runtime_boundary": {
+    "external_root": "external-data/cnipa-ab-exception-included-downstream-v0.10/03-ab-mapping",
+    "rollback_managed_by_codex_flow": false,
+    "raw_copy_allowed": false,
+    "single_writer_required": true,
+    "attempt_spill_isolation_required": true,
+    "failed_attempt_disposition": "QUARANTINE_AND_PRESERVE",
+    "formal_artifacts_no_replace": true,
+    "minimum_free_bytes": 53687091200,
+    "max_attempt_spill_bytes": 10737418240,
+    "duckdb_memory_limit": "14GB"
+  },
+  "artifact_roles": {
+    "canonical_identifier_dictionary_is_separate_file": false,
+    "canonical_identifier_dictionary_components": [
+      "canonical-a-support.parquet",
+      "canonical-b-universe.parquet",
+      "application-counts.parquet",
+      "mapping-edges.parquet"
+    ],
+    "A_research_universe": false,
+    "B_research_universe": true
+  },
+  "identity_rules": {
+    "application_id_standard": "^[0-9]{6,20}$",
+    "A_publication_id": "^CN[0-9]+A[0-9]?$",
+    "B_grant_publication_id": "^CN[0-9]+B[0-9]?$",
+    "dates": "TRY_CAST(VARCHAR AS DATE); invalid or missing values remain NULL with explicit status",
+    "neutral_record_id": "sha256(product, canonical_package_id, source_record_id)",
+    "family_or_priority_inferred": false
+  },
+  "universe_rules": {
+    "B_main": [
+      "record_status=PARSE_PASS",
+      "legal_type=invention",
+      "valid application_id_standard",
+      "valid B grant_publication_id",
+      "deterministic publication-ID representative"
+    ],
+    "A_mapping_support": [
+      "document exists",
+      "valid application_id_standard",
+      "valid A publication_id",
+      "deterministic publication-ID representative",
+      "record_status is preserved but non-identity HOLD does not discard a usable identity"
+    ],
+    "physical_disposition_ledger": "every A/B record_status row appears exactly once; status-only or unusable B rows are IDENTIFIER_HOLD"
+  },
+  "deduplication": {
+    "partition_key": "publication_id_standard",
+    "ordering": [
+      "publication_date ASC NULLS LAST",
+      "package_date ASC NULLS LAST",
+      "source_record_id ASC",
+      "source_fragment_sha256 ASC",
+      "source_row_ordinal ASC"
+    ],
+    "A_scope": "mapping-support identity canonicalization; all physical rows remain in disposition and duplicate ledgers",
+    "B_scope": "canonical grant research universe",
+    "silent_drop_allowed": false
+  },
+  "mapping_rules": {
+    "join_key": "application_id_standard",
+    "cardinality_basis": "distinct canonical A publication IDs and canonical B grant IDs after deduplication",
+    "UNIQUE_MATCH": "canonical A count=1 and canonical B count=1",
+    "ONE_TO_MANY": "both products present and either canonical count differs from 1",
+    "A_ONLY": "canonical A count>0 and canonical B count=0",
+    "B_ONLY": "canonical A count=0 and canonical B count>0",
+    "IDENTIFIER_HOLD": "physical record has no eligible canonical identity; includes six status-only records",
+    "force_one_to_one": false
+  },
+  "preflight_anchors": {
+    "canonical_A_support_rows": 4307727,
+    "canonical_B_main_rows": 2132574,
+    "A_duplicate_extra_rows": 29534,
+    "B_all_document_duplicate_extra_rows": 131560,
+    "B_main_duplicate_extra_rows": 62618,
+    "canonical_application_groups": {
+      "A_ONLY": 3561980,
+      "B_ONLY": 1388293,
+      "ONE_TO_MANY": 208,
+      "UNIQUE_MATCH": 743918
+    },
+    "canonical_mapping_edges": 744334,
+    "physical_disposition_rows": {
+      "A": {
+        "A_ONLY": 3592771,
+        "IDENTIFIER_HOLD": 5,
+        "ONE_TO_MANY": 345,
+        "UNIQUE_MATCH": 744145
+      },
+      "B": {
+        "B_ONLY": 1449685,
+        "IDENTIFIER_HOLD": 229298,
+        "ONE_TO_MANY": 279,
+        "UNIQUE_MATCH": 745228
+      }
+    }
+  },
+  "authority": {
+    "mapping_performed": false,
+    "mapping_ready": false,
+    "raw_published": false,
+    "historical_universe_complete": false,
+    "family_resolution_complete": false,
+    "priority_resolution_complete": false,
+    "citation_resolution_complete": false,
+    "newness_evaluated": false,
+    "screening_authorized": false,
+    "candidate_domain_claimed": false,
+    "verified_target_domain": false,
+    "production_authorized": false
+  }
+}

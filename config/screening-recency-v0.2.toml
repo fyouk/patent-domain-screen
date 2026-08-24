@@ -1,0 +1,118 @@
+[spec]
+name = "recency-v0.2"
+frozen_on = "2026-08-09"
+purpose = "Find an emerging candidate patent domain as close as possible to the 2024-12-31 snapshot without changing pilot-v0.1."
+
+[snapshot]
+date = "2024-12-31"
+source_record = "https://zenodo.org/records/15783125"
+
+[universe]
+patent_type = "utility"
+exclude_withdrawn = true
+observation_unit = "us_grant"
+pair_unit = "ipc_main_group"
+origin_clock = "filing_date"
+citation_edge_unit = "distinct_us_grant_edge"
+
+[origin]
+start = "2020-01-01"
+end = "2024-12-31"
+primary_order = "origin_date_desc"
+tie_breakers = ["code_a_asc", "code_b_asc"]
+audit_complete_origin_date_ties = true
+
+[scale]
+min_domain_patents = 30
+retention_min_domain_patents = 20
+sensitivity_domain_patents = [20, 50, 100]
+min_follow_on_patents = 20
+
+[component_maturity]
+min_prior_years = 5
+min_prior_patents = 50
+prior_clock = "filing_date"
+prior_end = "strictly_before_pair_origin"
+
+[recent_activity]
+grant_start = "2023-01-01"
+grant_end = "2024-12-31"
+min_recent_grants = 1
+membership_scope = "follow_on_only"
+report_recent_grant_count = true
+report_recent_grant_share = true
+report_recent_follow_on_grant_count = true
+report_last_filing_lag_days = true
+
+[citation]
+primary_window_years = 1
+sensitivity_window_years = [2, 3]
+window_start = "exclusive"
+window_end = "inclusive"
+min_window_eligible_patents = 15
+min_origin_year_peer_count = 2
+max_median_forward_citations = 1.0
+min_zero_citation_share = 0.50
+low_percentile = 0.25
+percentile_method = "lower_midrank_including_self"
+peer_group = "same_origin_year_primary_scale_complete_primary_window"
+deduplicate_by = ["citing_patent_id", "cited_patent_id"]
+immature_status = "RECENT_CITATION_NOT_MATURE"
+
+[ipc_version]
+official_source = "WIPO_IPC_scheme_and_revision_concordance"
+wipo_target_edition = "2024.01"
+auditable_history_start = "1968-09-01"
+min_code_age_years_at_origin = 5
+code_age_clock = "current_contiguous_classifying_start"
+version_age_sensitivity_years = [3, 10]
+exclude_pure_indexing_schemes = true
+classifying_entry_type = "K"
+indexing_entry_type = "I"
+full_symbol_required = true
+concordance_history_scope = "IPC1_through_2024.01"
+intra_main_group_transfer = "ROLLUP_STABLE"
+cross_main_group_transfer = "HOLD_RECOMPUTE"
+split_merge_many_to_many = "HOLD"
+default_transfer_symbol = "HOLD"
+reclassification_warning = "HOLD"
+lineage_pair_recompute_required = true
+advancing_concordance_statuses = ["NOT_REQUIRED", "RESOLVED"]
+blocking_concordance_statuses = ["CONCORDANCE_REQUIRED", "UNRESOLVED"]
+min_origin_patents_with_both_codes_inventive = 1
+report_every_origin_patent_role = true
+
+[ipc_origin_audit]
+source = "raw_g_ipc_at_issue"
+preserve_fields = ["subgroup", "classification_value", "classification_level", "classification_status", "classification_data_source", "ipc_sequence", "action_date", "ipc_version_indicator"]
+basic_status_value = "B"
+human_source_value = "H"
+basic_or_human_is_not_filing_time_code_evidence = true
+classification_clock = "action_date"
+require_complete_origin_role_coverage = true
+
+[audit]
+version_batch_size = 25
+concordance_batch_size = 10
+semantic_batch_size = 5
+follow_on_patents_per_candidate = 12
+include_all_origin_patents = true
+min_in_sample = 10
+max_adjacent_sample = 2
+max_out_sample = 0
+complete_origin_date_ties = true
+negative_result_requires_exhausted_audit_queue = true
+
+[statuses]
+structural = "RECENT_STRUCTURAL_CANDIDATE"
+citation_not_mature = "RECENT_CITATION_NOT_MATURE"
+numeric_pass = "RECENT_NUMERIC_PASS"
+boundary_audited = "RECENT_BOUNDARY_AUDITED_CANDIDATE"
+no_target = "NO_RECENT_TARGET_FOUND_UNDER_RECENCY_V0.2"
+
+[sealed_baseline]
+spec = "pilot-v0.1"
+run_manifest_sha256 = "139ef7e565c80b2a24bf120c9f90dfbaaa3da2f8519ea9472b53c300e6029862"
+selection_manifest_sha256 = "56039572e319c058724a1aa3dcdd6782ed08206c9a5130774c2461bb6f583d8e"
+report_sha256 = "fe0b1c494c48023e491116eb31dcf8e61f85aff55f70b66167baf7e7b0e9c83c"
+screening_toml_sha256 = "b90b6e22c18ddd12526e5e872995f6605b8a0ba04786b233daad25876535ad90"

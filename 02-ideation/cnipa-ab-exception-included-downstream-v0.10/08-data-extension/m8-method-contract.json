@@ -1,0 +1,436 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m8-method-contract-1",
+  "stage": "08-data-extension",
+  "objective": "Translate the closed M7 NOT_EVALUABLE result into a versioned, auditable v0.11 data-extension input specification without acquiring data or rewriting v0.10.",
+  "upstream_closure": {
+    "m7_recovery_task_id": "task-id-placeholder",
+    "m7_recovery_status": "CLOSED",
+    "m7_recovery_receipt_id": "task-id-placeholder",
+    "m7_recovery_receipt_sha256": "e35ae12fa9d48c9656decd05d89f8d9b500181b890504bc9b5133c1cc4b7e37a",
+    "m7_final_status": "NOT_EVALUABLE_UNDER_ORIGINAL_SPEC",
+    "m7_final_status_sha256": "25de657ae15951ee184921b462936ba566e793b0560fe969caefa3262c0872e9"
+  },
+  "claim_boundaries": {
+    "m7_not_evaluable_may_not_become_candidate": true,
+    "m7_not_evaluable_may_not_become_no_candidate": true,
+    "semantic_in_is_descriptive_only": true,
+    "structural_annex_is_non_authoritative": true,
+    "observed_forward_lower_bound_is_not_complete_three_year_count": true,
+    "observed_forward_lower_bound_may_not_prove_low_citation": true,
+    "unresolved_or_unobserved_may_not_become_zero": true,
+    "immature_or_right_censored_must_remain_not_evaluable": true,
+    "v0_11_must_not_rewrite_v0_10": true
+  },
+  "frozen_source_bindings": [
+    {
+      "role": "M5_MEMBER_CITATION_MATURITY",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/05-citation-resolution/member-citation-maturity.parquet",
+      "bytes": 663861334,
+      "rows": 6189033,
+      "sha256": "375e58f9868210e152c653814eaf730c81fdfdb21d0332fbfce1060fbc56cf6a"
+    },
+    {
+      "role": "M5_CITATION_OBSERVATION_DISPOSITIONS",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/05-citation-resolution/citation-observation-dispositions.parquet",
+      "bytes": 755534703,
+      "rows": 11803790,
+      "sha256": "de9c4d7ebca5547cbb56d1b7a5c3fb419d7bc4efcec7fd8eaf61c3e731602dcd"
+    },
+    {
+      "role": "M5_CITING_PACKAGE_COVERAGE",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/05-citation-resolution/citation-package-coverage.parquet",
+      "bytes": 9277,
+      "rows": 229,
+      "sha256": "2ebf14f1cbbf7eedd61d0bf940e488164a0de43b284bb96b3eca2be3f95ac6c0"
+    },
+    {
+      "role": "M4_IPC_VERSION_CONCORDANCE",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/ipc-version-concordance.parquet",
+      "bytes": 389675,
+      "rows": 7268,
+      "sha256": "f22042a3fe8da9386a54d0e023b2dfd44886879605c348dba106e26591a4c61d"
+    },
+    {
+      "role": "M4_PAIR_MEMBERSHIP",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/pair-membership.parquet",
+      "bytes": 589998746,
+      "rows": 6189033,
+      "sha256": "be2c47074501fad5792133c4eb9d9bd2a03935c5384b753ce7011be788ed2852"
+    },
+    {
+      "role": "M5_PAIR_CITATION_METRICS",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/05-citation-resolution/pair-citation-metrics.parquet",
+      "bytes": 3137288,
+      "rows": 537110,
+      "sha256": "441ac6e22903b2cd143ce60b71b81f092e4c6a9fd6faafba4fbaf3b21da83129"
+    },
+    {
+      "role": "M5_RESOLVED_CITATION_EDGES",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/05-citation-resolution/resolved-citation-edges.parquet",
+      "bytes": 12508057,
+      "rows": 107442,
+      "sha256": "8651d8b8eaa00b95335bc148092aefa1cd8f8dbcd6faa1332ddc596ab5a8b0e4"
+    },
+    {
+      "role": "M4_IPC_ROLE_ASSIGNMENTS",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/ipc-role-assignments.parquet",
+      "bytes": 1947658661,
+      "rows": 25986359,
+      "sha256": "96164874b560d0812bac213c448ce17569d33584d78246cd8cc6ce0326be7160"
+    },
+    {
+      "role": "M4_FIRST_COMBINATION_ORIGIN",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/first-combination-origin.parquet",
+      "bytes": 25632004,
+      "rows": 537110,
+      "sha256": "940578ff6891371841968aef438269a093113062f49d3501f309c634825900c8"
+    },
+    {
+      "role": "M4_COMPONENT_HISTORY",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/component-history.parquet",
+      "bytes": 30552070,
+      "rows": 537110,
+      "sha256": "060c024bc596136d4f864f215274ba4558a04f2bc00eaddb3f7b6e17eed961da"
+    },
+    {
+      "role": "M4_CLASSIFICATION_ELIGIBILITY",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/classification-eligibility.parquet",
+      "bytes": 31656151,
+      "rows": 537110,
+      "sha256": "ac1168834ce0252d5b58ee20314f28736d749b0eb931d2a08e7058d6a46ce815"
+    },
+    {
+      "role": "M7_REPRESENTATIVE_MEMBERS",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/07-semantic-release/representative-members.parquet",
+      "bytes": 78704,
+      "rows": 130,
+      "sha256": "7e1d04676f79816171f674b7c3148702a62c6681a77c05c225153db95c189d96"
+    },
+    {
+      "role": "M7_SEMANTIC_PAIR_AUDIT",
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/07-semantic-release/semantic-pair-audit.parquet",
+      "bytes": 18527,
+      "rows": 26,
+      "sha256": "e3b2c2013b7f0493ff41f7ab698be15caeb5d06714d30f6276447369f33c7d51"
+    }
+  ],
+  "required_data_extensions": {
+    "historical_cnipa": {
+      "purpose": "Evaluate five-year component history and distinguish technology origin from first visibility.",
+      "hard_minimum_coverage_start_on_or_before": "2019-07-01",
+      "current_v0_10_snapshot_end": "2025-12-30",
+      "historical_extension_end_rule": "The historical extension must connect without an unexplained gap through the frozen v0.10 snapshot end; any later v0.11 snapshot end is declared separately.",
+      "preferred_coverage": "Earliest legally and technically available CN application and grant history through a new v0.11 snapshot.",
+      "required_fields": [
+        "publication_id",
+        "application_id",
+        "filing_date",
+        "publication_or_grant_date",
+        "legal_type",
+        "record_status",
+        "structured_ipc_symbol",
+        "ipc_version_date",
+        "ipc_role_or_invention_information",
+        "source_release_identity"
+      ],
+      "left_boundary_must_be_reported": true,
+      "absence_before_boundary_cannot_prove_origin": true
+    },
+    "future_citing_b": {
+      "purpose": "Mature each target member through its fixed three-year forward-citation window.",
+      "calendar_source": "M5 member-citation-maturity.parquet",
+      "calendar_target_pair": "B24B13 × B25J11",
+      "expected_member_rows": 30,
+      "target_grant_date_range": [
+        "2025-08-29",
+        "2025-10-21"
+      ],
+      "target_window_end_range": [
+        "2028-08-29",
+        "2028-10-21"
+      ],
+      "minimum_new_snapshot_cutoff": "2028-10-21",
+      "snapshot_cutoff_rule": "new_snapshot_cutoff must be on or after the maximum target member window_end; any source-specific publication latency buffer is a separate human decision and may not shorten the fixed window.",
+      "coverage_calendar_grain": "package_date",
+      "window_end_rule": "grant_publication_date + 3 calendar years",
+      "complete_window_requires": [
+        "window_end <= new_snapshot_cutoff",
+        "all bounded citing-B packages through the cutoff are admitted and accepted",
+        "no coverage-unknown, identifier-hold, ambiguous or malformed observation can conceal an in-window citation",
+        "publication latency is reported separately from the citation count"
+      ],
+      "incomplete_window_status": "NOT_EVALUABLE",
+      "right_censored_status": "NOT_EVALUABLE",
+      "publication_latency_is_separate_from_citation_count": true,
+      "required_calendar_columns": [
+        "pair_member_id",
+        "pair_id",
+        "publication_id_standard",
+        "grant_publication_date",
+        "window_end",
+        "minimum_new_snapshot_cutoff",
+        "current_snapshot_cutoff",
+        "window_date_status",
+        "citation_coverage_status",
+        "coverage_package_count",
+        "incomplete_coverage_package_count",
+        "coverage_unknown_package_count",
+        "unaccepted_package_count",
+        "unresolved_observation_count",
+        "observed_three_year_forward_lower_bound",
+        "formal_three_year_forward_count",
+        "citation_result_status",
+        "publication_latency_status",
+        "source_release_identity"
+      ],
+      "required_citing_coverage_rule": "For each member, ingest and prove complete citing-B coverage through window_end = grant_publication_date + 3 years; publication latency must be declared separately.",
+      "unobserved_or_unresolved_must_not_be_zero": true
+    },
+    "ipc_authority": {
+      "purpose": "Resolve IPC role, code introduction, indexing status and old/new concordance before newness screening.",
+      "universe_main_groups": 7268,
+      "priority_scope": "All codes in the 26 semantic-review pairs, with B24B13 and B25J11 first.",
+      "required_fields": [
+        "ipc_main_group",
+        "official_edition_or_version",
+        "introduction_date",
+        "retirement_or_replacement_date",
+        "invention_information_eligibility",
+        "indexing_code_flag",
+        "predecessor_code",
+        "successor_code",
+        "concordance_relation",
+        "official_source_locator",
+        "source_version",
+        "source_sha256_or_release_identity"
+      ]
+    },
+    "family_priority": {
+      "purpose": "Deduplicate family, continuation and divisional amplification and establish earliest global priority.",
+      "tiers": [
+        "Tier 1: 30 B24B13 × B25J11 members",
+        "Tier 2: 130 M7 representative members across 26 pairs",
+        "Tier 3: all B grants entering a full v0.11 pair-universe rerun"
+      ],
+      "required_fields": [
+        "publication_id",
+        "application_id",
+        "simple_family_id",
+        "extended_family_id",
+        "earliest_priority_date",
+        "priority_application_id",
+        "continuation_divisional_relation",
+        "family_member_country",
+        "family_member_publication_id",
+        "source_release_identity"
+      ],
+      "tier_gates": [
+        {
+          "tier": 1,
+          "scope": "30 B24B13 × B25J11 members",
+          "minimum_acceptance": "Every member has a resolved or explicit HOLD family/priority disposition; duplicates and earliest priority are auditable.",
+          "failure_status": "HOLD_TIER_1",
+          "may_continue": false,
+          "next_tier_requires": "No unexplained missing member and a reviewed duplicate/batch risk statement."
+        },
+        {
+          "tier": 2,
+          "scope": "130 M7 representative members",
+          "minimum_acceptance": "All representatives have the same explicit family/priority disposition vocabulary and reviewed cross-pair duplicate risks.",
+          "failure_status": "HOLD_TIER_2",
+          "may_continue": false,
+          "next_tier_requires": "Tier 1 and Tier 2 both pass without unresolved denominator-changing duplication."
+        },
+        {
+          "tier": 3,
+          "scope": "All distinct B grants entering the full v0.11 pair-universe rerun",
+          "minimum_acceptance": "Full-universe family and priority conservation is proven before screening.",
+          "failure_status": "NOT_EVALUABLE_FULL_RERUN",
+          "may_continue": false,
+          "next_tier_requires": "None; this is the full-rerun gate."
+        }
+      ]
+    },
+    "applicant_identity": {
+      "purpose": "Evaluate concentration, coordinated filing batches and stable domain boundaries.",
+      "required_fields": [
+        "application_id",
+        "applicant_raw_name",
+        "applicant_normalized_name",
+        "applicant_authority_id",
+        "assignee_or_owner_name",
+        "ultimate_parent_if_authoritative",
+        "filing_date",
+        "batch_or_series_evidence",
+        "normalization_method",
+        "manual_review_status",
+        "source_release_identity"
+      ],
+      "fuzzy_merge_without_review_forbidden": true
+    },
+    "citation_resolution": {
+      "purpose": "Resolve currently unknown CN reference coverage and identifiers without converting unknowns to zeros.",
+      "frozen_observation_rows": 11803790,
+      "required_breakdown_from_m5": {
+        "RESOLVED_EXACT_B": 322,
+        "RESOLVED_VIA_AB_APPLICATION": 107275,
+        "PROVEN_OUT_OF_SCOPE": 4579186,
+        "UNRESOLVED_COVERAGE_UNKNOWN": 5497658,
+        "AMBIGUOUS": 23,
+        "NOT_APPLICABLE_NPL": 1613931,
+        "HOLD_MALFORMED": 5395
+      },
+      "required_future_resolution_fields": [
+        "citation_observation_id",
+        "normalized_reference_key",
+        "resolved_publication_id",
+        "resolved_application_id",
+        "resolution_method",
+        "resolution_confidence",
+        "coverage_scope",
+        "unresolved_reason",
+        "source_release_identity"
+      ]
+    }
+  },
+  "reuse_manifest_contract": {
+    "expected_artifact_roles": [
+      "M5_MEMBER_CITATION_MATURITY",
+      "M5_CITATION_OBSERVATION_DISPOSITIONS",
+      "M5_CITING_PACKAGE_COVERAGE",
+      "M4_IPC_VERSION_CONCORDANCE",
+      "M4_PAIR_MEMBERSHIP",
+      "M5_PAIR_CITATION_METRICS",
+      "M5_RESOLVED_CITATION_EDGES",
+      "M4_IPC_ROLE_ASSIGNMENTS",
+      "M4_FIRST_COMBINATION_ORIGIN",
+      "M4_COMPONENT_HISTORY",
+      "M4_CLASSIFICATION_ELIGIBILITY",
+      "M7_REPRESENTATIVE_MEMBERS",
+      "M7_SEMANTIC_PAIR_AUDIT"
+    ],
+    "required_fields_per_artifact": [
+      "role",
+      "path",
+      "bytes",
+      "rows",
+      "sha256",
+      "schema_digest",
+      "schema_fields",
+      "source_stage",
+      "source_task_or_receipt",
+      "read_only",
+      "copy_allowed",
+      "rewrite_allowed",
+      "authority_class",
+      "expected_conservation_relation",
+      "allowed_downstream_consumers"
+    ],
+    "read_only_required": true,
+    "copy_allowed": false,
+    "rewrite_allowed": false,
+    "schema_contract": "name, type, nullability and order",
+    "identity_revalidation_required": true
+  },
+  "input_and_run_binding_contract": {
+    "input_binding_must_include": [
+      "m8_method_contract path/bytes/sha256",
+      "m8_project_contract path/bytes/sha256",
+      "M7 recovery receipt path/bytes/sha256",
+      "M7 recovery CLOSED task-state path/bytes/sha256",
+      "M7 final-status path/bytes/sha256",
+      "all frozen source roles with path/bytes/rows/sha256/schema digest"
+    ],
+    "run_manifest_must_include": [
+      "input binding identity",
+      "all required deliverable path/bytes/sha256",
+      "calendar and disposition conservation counts",
+      "claim boundaries",
+      "forbidden action attestation",
+      "handoff-only authority"
+    ]
+  },
+  "source_authorization_contract": {
+    "required_fields_per_decision": [
+      "decision_id",
+      "source_category",
+      "candidate_source_or_provider",
+      "data_scope",
+      "license_or_terms_status",
+      "cost_status",
+      "credentials_required",
+      "network_and_security_implications",
+      "retention_and_deletion_policy",
+      "user_approval_required",
+      "decision_status",
+      "decision_owner",
+      "decision_timestamp",
+      "no_action_status",
+      "acquisition_executed"
+    ],
+    "allowed_decision_statuses": [
+      "PENDING_HUMAN_DECISION",
+      "NOT_REQUIRED_PUBLIC_OFFICIAL_SOURCE",
+      "REJECTED_BY_HUMAN",
+      "APPROVED_BY_HUMAN_NOT_EXECUTED"
+    ],
+    "default_decision_status": "PENDING_HUMAN_DECISION",
+    "acquisition_executed_must_be_false": true,
+    "provider_selection_by_codex_forbidden": true
+  },
+  "artifact_acceptance_contract": {
+    "required_deliverables_exact_set": true,
+    "all_deliverables_must_be_regular_non_symlink_files": true,
+    "json_must_be_canonical": true,
+    "csv_must_use_utf8_and_frozen_header_order": true,
+    "citation_maturity_calendar_rows": 30,
+    "citation_maturity_calendar_member_ids_must_match_m5": true,
+    "ipc_priority_codes_must_equal_codes_from_26_review_pairs": true,
+    "citation_disposition_counts_must_sum_to": 11803790,
+    "m5_baseline_citing_package_coverage_rows": 229,
+    "m5_baseline_citing_package_coverage_complete_rows": 0,
+    "future_v0_11_coverage_complete_count_must_be_recomputed": true,
+    "reuse_artifact_role_set_must_match_contract": true,
+    "run_manifest_must_bind_all_deliverables": true,
+    "audit_must_recompute_all_counts_and_hashes": true,
+    "evidence_must_prove_no_acquisition": true,
+    "v0_10_source_postguard_required": true,
+    "final_handoff_status": "V0_11_DATA_EXTENSION_SPEC_READY_NO_ACQUISITION"
+  },
+  "required_deliverables": [
+    "output/input-binding-manifest.json",
+    "output/v0.11-data-extension-spec.json",
+    "output/citation-maturity-calendar.csv",
+    "output/citation-maturity-summary.json",
+    "output/ipc-priority-codes.csv",
+    "output/ipc-concordance-requirements.json",
+    "output/family-priority-requirements.json",
+    "output/applicant-identity-requirements.json",
+    "output/unresolved-citation-requirements.json",
+    "output/source-authorization-decision-points.json",
+    "output/reuse-manifest.json",
+    "output/m8-run-manifest.json",
+    "output/m8-release-audit.json",
+    "m8-evidence-manifest.json",
+    "v0.11-data-extension-handoff.md"
+  ],
+  "forbidden_actions": [
+    "PURCHASE_DATA",
+    "DOWNLOAD_DATA",
+    "CREATE_EXTERNAL_RUNTIME",
+    "APPLY_FOR_CREDENTIALS",
+    "READ_OR_EXPORT_EXISTING_CREDENTIALS",
+    "SELECT_A_THIRD_PARTY_PROVIDER_FOR_THE_USER",
+    "MODIFY_V0_10_ARTIFACTS",
+    "CHANGE_V0_10_FINAL_STATUS",
+    "WRITE_TO_03_DATA_RAW"
+  ],
+  "release_authority": {
+    "handoff_only": true,
+    "external_acquisition_executed": false,
+    "credentials_requested": false,
+    "v0_10_rewritten": false,
+    "v0_11_snapshot_created": false,
+    "production_authorized": false
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m6-screening-spec-1",
+  "version": "v0.10",
+  "stage": "M6_FROZEN_SCREENING_AND_STRUCTURAL_ANNEX",
+  "objective": "Apply the preregistered original gates to the complete frozen B pair universe, or produce a complete not-evaluable ledger without substituting weaker structural signals.",
+  "preregistration": {
+    "must_be_frozen_before_any_ranking_query": true,
+    "ranking_or_result_distribution_inspected_during_spec_authoring": false,
+    "threshold_changes_after_freeze_forbidden": true,
+    "method_change_requires_new_version": true,
+    "freeze_identity_is_recorded_in": "06-runtime/cnipa-ab-exception-included-downstream-v0.10/06-screening/screening-freeze-manifest.json"
+  },
+  "snapshot": {
+    "research_universe_product": "B",
+    "research_universe_package_count": 229,
+    "auxiliary_product": "A",
+    "auxiliary_package_count": 224,
+    "auxiliary_role": "APPLICATION_TIME_MAPPING_AND_VISIBLE_PREHISTORY_ONLY",
+    "visible_release_start": "2023-10-03",
+    "visible_release_end": "2025-12-30",
+    "expected_pair_count": 537110,
+    "expected_pair_member_count": 6189033,
+    "historical_universe_complete": false,
+    "family_resolution_complete": false,
+    "priority_resolution_complete": false
+  },
+  "required_upstream_authority": {
+    "m0_method_contract": "02-ideation/cnipa-ab-exception-included-downstream-v0.10/00-method-contract/method-contract.json",
+    "m0_final_status_contract": "02-ideation/cnipa-ab-exception-included-downstream-v0.10/00-method-contract/final-status-contract.json",
+    "m4_origin_run_manifest": "06-runtime/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/origin-run-manifest.json",
+    "m4_recovery_pass_receipt": "06-runtime/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/acceptance-recovery/.codex/receipts/task-id-placeholder.json",
+    "m5_task_id": "task-id-placeholder",
+    "m5_contract_sha256": "be966a22051db6ffbe9a8eaea9a587b16f15f0661ed3faa0be2a28a69a17a89e",
+    "m5_fresh_pass_receipt": ".codex/receipts/task-id-placeholder.json",
+    "m5_fresh_pass_receipt_sha256": "3a2eeeaf374fae9d55c3f17ce2ab8eed25d7f281c7329fffa0fdf052f65f8d3a",
+    "m5_task_must_be_closed": true,
+    "m5_human_review_check_id": "cnipa-v0.10-m5-human-review",
+    "m5_human_review_must_pass": true,
+    "m5_pair_citation_metrics_manifest": "06-runtime/cnipa-ab-exception-included-downstream-v0.10/05-citation-resolution/citation-maturity-manifest.json"
+  },
+  "pair_key": {
+    "primary_key": "pair_id",
+    "codes": [
+      "code_a",
+      "code_b"
+    ],
+    "codes_are_unique_unordered_structured_main_groups": true,
+    "left_input_authority": "M4_CLASSIFICATION_ELIGIBILITY",
+    "all_joins_must_preserve_every_left_pair": true,
+    "asof_join_for_pair_preservation_forbidden": true,
+    "missing_right_rows_are_validation_failures_not_silent_drops": true
+  },
+  "gate_status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "HOLD",
+    "NOT_EVALUABLE"
+  ],
+  "primary_gate_order": [
+    "IDENTIFIER_GATE",
+    "EVENT_TIME_GATE",
+    "RECENT_ORIGIN_GATE",
+    "IPC_ROLE_GATE",
+    "IPC_VERSION_RECLASSIFICATION_GATE",
+    "COMPONENT_HISTORY_GATE",
+    "SCALE_GATE",
+    "CITATION_MATURITY_GATE",
+    "CITATION_MEDIAN_GATE",
+    "CITATION_ZERO_SHARE_GATE"
+  ],
+  "primary_gates": {
+    "IDENTIFIER_GATE": {
+      "source": "M4.identifier_gate_status",
+      "unknown_or_conflicting": "HOLD",
+      "silent_pass_forbidden": true
+    },
+    "EVENT_TIME_GATE": {
+      "event_time": "EARLIEST_VALID_APPLICATION_FILING_DATE",
+      "fallback_allowed": false,
+      "forbidden_fallbacks": [
+        "GRANT_PUBLICATION_DATE",
+        "PACKAGE_DATE"
+      ],
+      "missing_or_conflicting": "HOLD"
+    },
+    "RECENT_ORIGIN_GATE": {
+      "start_inclusive": "2024-07-01",
+      "end_inclusive": "2025-12-30",
+      "source": "M4.recent_origin_gate_status",
+      "first_visible_is_technology_origin": false
+    },
+    "IPC_ROLE_GATE": {
+      "source": "M4.ipc_role_gate_status",
+      "unknown_role": "HOLD",
+      "unknown_may_be_treated_as_invention": false
+    },
+    "IPC_VERSION_RECLASSIFICATION_GATE": {
+      "sources": [
+        "M4.reclassification_gate_status",
+        "M4.code_a_concordance_status",
+        "M4.code_b_concordance_status"
+      ],
+      "authoritative_concordance_required_for_pass": true,
+      "new_code_without_old_code_proxy_may_pass": false,
+      "incomplete_or_ambiguous": "HOLD"
+    },
+    "COMPONENT_HISTORY_GATE": {
+      "source": "M4.history_gate_status",
+      "history_before_pair_origin_years_min": 5,
+      "prior_b_grants_per_component_min": 50,
+      "both_components_must_pass": true,
+      "a_counts_may_enter_prior_b_denominator": false,
+      "left_truncation": "NOT_EVALUABLE"
+    },
+    "SCALE_GATE": {
+      "source_measure": "M4.distinct_b_grant_count",
+      "primary_min": 30,
+      "member_unit": "DISTINCT_B_GRANT_PUBLICATION_ID",
+      "origin_cohort_and_follow_on_are_reported_not_substitute_hard_gates": true
+    },
+    "CITATION_MATURITY_GATE": {
+      "source": "M5.pair_citation_metrics",
+      "fixed_window_years": 3,
+      "complete_mature_members_min": 15,
+      "only_complete_citing_b_windows_in_denominator": true,
+      "unresolved_immature_or_coverage_unknown_may_count_as_zero": false,
+      "insufficient_complete_mature_members": "NOT_EVALUABLE"
+    },
+    "CITATION_MEDIAN_GATE": {
+      "source_measure": "M5.median_three_year_forward_count",
+      "maximum_inclusive": 1,
+      "evaluated_only_after_citation_maturity_pass": true,
+      "null_or_incomplete": "NOT_EVALUABLE"
+    },
+    "CITATION_ZERO_SHARE_GATE": {
+      "source_measure": "M5.zero_citation_share",
+      "minimum_inclusive": 0.5,
+      "evaluated_only_after_citation_maturity_pass": true,
+      "null_or_incomplete": "NOT_EVALUABLE",
+      "observed_lower_bound_absence_may_prove_zero": false
+    }
+  },
+  "pair_disposition": {
+    "output_field": "primary_disposition",
+    "precedence": [
+      "FAIL",
+      "NOT_EVALUABLE",
+      "HOLD",
+      "PASS"
+    ],
+    "pass_requires_every_primary_gate_pass": true,
+    "fail_if_any_definitive_gate_fails": true,
+    "not_evaluable_if_no_fail_and_any_gate_not_evaluable": true,
+    "hold_if_no_fail_or_not_evaluable_and_any_gate_holds": true,
+    "first_reason_uses_primary_gate_order": true,
+    "all_reasons_must_be_retained": true,
+    "explicit_policy_exclusion_reasons": [],
+    "unexpected_exclusion_is_validation_failure": true
+  },
+  "conservation": {
+    "formula": "input_pair_count = pass_count + fail_count + hold_count + not_evaluable_count + explicit_exclusion_count",
+    "expected_input_pair_count": 537110,
+    "expected_explicit_exclusion_count": 0,
+    "each_pair_has_exactly_one_primary_disposition": true,
+    "duplicate_or_missing_pair_is_validation_failure": true
+  },
+  "primary_ranking": {
+    "authorized_only_when_all_original_dimensions_ready": true,
+    "required_ready_fields": [
+      "mapping_ready",
+      "newness_evidence_ready",
+      "ipc_role_resolution_complete",
+      "ipc_concordance_complete",
+      "citation_evidence_ready"
+    ],
+    "if_any_required_field_false": {
+      "primary_ranking_published": false,
+      "rank_fields": null,
+      "schema_valid_primary_pass_table_required": true,
+      "empty_primary_pass_table_may_be_interpreted_as_no_candidate": false
+    },
+    "authorized_sort_order": [
+      "first_visible_in_lineage_event_date DESC",
+      "distinct_b_grant_count DESC",
+      "mature_complete_member_count DESC",
+      "median_three_year_forward_count ASC NULLS LAST",
+      "zero_citation_share DESC NULLS LAST",
+      "pair_id ASC"
+    ],
+    "same_origin_midrank": {
+      "enabled_only_when_primary_ranking_authorized": true,
+      "tie_key": "first_visible_in_lineage_event_date",
+      "definition": "AVERAGE_OF_MINIMUM_AND_MAXIMUM_ORDINAL_RANK_WITHIN_EQUAL_ORIGIN_DATE",
+      "otherwise": null
+    }
+  },
+  "sensitivity": {
+    "scale_thresholds": [
+      20,
+      50,
+      100
+    ],
+    "primary_scale_threshold": 30,
+    "all_non_scale_primary_gates_unchanged": true,
+    "sensitivity_may_change_primary_result_or_final_status": false,
+    "expected_rows": 1611330
+  },
+  "structural_annex": {
+    "label": "STRUCTURAL_APPROXIMATION_APPENDIX_ONLY",
+    "may_promote_primary_candidate": false,
+    "may_support_candidate_found_status": false,
+    "may_support_no_candidate_status": false,
+    "signals": [
+      "DIFFERENT_IPC_SUBCLASS_G6",
+      "APPLICANT_CONCENTRATION_HHI",
+      "OBSERVED_FORWARD_CITATION_LOWER_BOUND",
+      "FIRST_VISIBLE_SIGNAL",
+      "DEEPSEEK_SHORTLIST_COMPARISON",
+      "MATURE_ACTIVE_INDUSTRY_DOMAIN"
+    ],
+    "applicant_hhi_without_frozen_applicant_field": "NOT_EVALUABLE_DATA_NOT_IN_FROZEN_SCHEMA",
+    "deepseek_shortlist_without_validated_member_identity": "NOT_IMPORTED_NONAUTHORITATIVE",
+    "observed_forward_lower_bound_is_not_formal_three_year_count": true,
+    "first_visible_is_not_technology_origin": true,
+    "all_pairs_ledger_required": true,
+    "m7_review_strata": [
+      {
+        "id": "RECENT_VISIBLE_SCALE_30",
+        "predicate": "recent_origin_gate_status = PASS AND distinct_b_grant_count >= 30",
+        "order": [
+          "distinct_b_grant_count DESC",
+          "first_visible_in_lineage_event_date DESC",
+          "pair_id ASC"
+        ],
+        "sample_limit": 25
+      },
+      {
+        "id": "LARGEST_SCALE",
+        "predicate": "TRUE",
+        "order": [
+          "distinct_b_grant_count DESC",
+          "pair_id ASC"
+        ],
+        "sample_limit": 25
+      },
+      {
+        "id": "VISIBLE_NEWNESS_COUNTEREVIDENCE",
+        "predicate": "a_pair_prehistory_status = A_PAIR_PREHISTORY_COUNTEREVIDENCE_PRESENT OR reclassification_gate_status != PASS",
+        "order": [
+          "distinct_b_grant_count DESC",
+          "pair_id ASC"
+        ],
+        "sample_limit": 25
+      }
+    ],
+    "legacy_count_reconciliation": {
+      "deepseek_initial_pair_count": 509764,
+      "deepseek_left_preservation_fix_pair_count": 533663,
+      "canonical_m4_pair_count": 537110,
+      "legacy_counts_are_not_canonical_denominators": true,
+      "required_regression": "NO_PRIOR_MATCH_PAIR_SURVIVES_WITH_ZERO_PRIOR_COUNT_AND_NO_LEFT_ROW_IS_DROPPED"
+    },
+    "required_counterevidence": [
+      "H10F_H10H_2025_01_RECLASSIFICATION",
+      "OLD_CODE_PROXY_ALREADY_SCALED_AT_WINDOW_START",
+      "A_VISIBLE_PREHISTORY_REFUTES_SOME_LATE_APPEARANCE",
+      "VISIBLE_WINDOW_SHORTER_THAN_THREE_YEARS",
+      "SINGLE_APPLICANT_OR_BATCH_RISK_NOT_RESOLVED",
+      "SAME_SUBCLASS_TWIN_CODE_RISK"
+    ]
+  },
+  "formal_outputs": {
+    "external_root": "external-data/cnipa-ab-exception-included-downstream-v0.10/06-screening",
+    "parquet": {
+      "pair_gate_ledger": "pair-gate-ledger.parquet",
+      "screening_funnel": "screening-funnel.parquet",
+      "primary_pass_pairs": "primary-pass-pairs.parquet",
+      "primary_candidate_members": "primary-candidate-members.parquet",
+      "sensitivity_results": "sensitivity-results.parquet",
+      "structural_annex": "structural-approximation-annex.parquet",
+      "structural_review_sample": "structural-review-sample.parquet"
+    },
+    "project_large_artifacts_allowed": false,
+    "zero_row_outputs_must_remain_schema_valid": true,
+    "no_replace": true,
+    "validated_resume_only": true
+  },
+  "resource_contract": {
+    "stream_parquet_inputs": true,
+    "full_source_extraction": false,
+    "duckdb_memory_limit": "14GB",
+    "duckdb_threads": 2,
+    "duckdb_max_temp_directory_size": "10GiB",
+    "free_space_floor_bytes": 53687091200,
+    "formal_output_budget_bytes": 8589934592,
+    "attempts_are_isolated_and_preserved": true
+  },
+  "release_state": {
+    "screening_execution_complete_may_coexist_with_primary_screening_ready_false": true,
+    "expected_current_newness_evidence_ready": false,
+    "expected_current_citation_evidence_ready": false,
+    "primary_ranking_expected_under_current_frozen_inputs": false,
+    "m7_release_path_expected_but_not_published_by_m6": "NOT_EVALUABLE_UNDER_ORIGINAL_SPEC",
+    "m6_must_not_publish_final_status": true
+  },
+  "authority": {
+    "m6_execution_authorized": true,
+    "primary_ranking_authorized": false,
+    "screening_authorized": false,
+    "historical_universe_complete": false,
+    "family_resolution_complete": false,
+    "priority_resolution_complete": false,
+    "bounded_candidate_selected": false,
+    "candidate_domain_claimed": false,
+    "final_status_published": false,
+    "verified_target_domain": false,
+    "production_authorized": false
+  }
+}

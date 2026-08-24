@@ -1,0 +1,158 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/provenance-envelope-1",
+  "frozen_lineage": {
+    "lineage_policy": "EXCEPTION_INCLUDED",
+    "lineage_id": "cnipa-ab-exception-included-fb839fdd1acbe3be",
+    "exception_lineage_id": "cnipa-ab-exception-included-fb839fdd1acbe3be",
+    "upstream_exception_manifest_sha256": "fb839fdd1acbe3beefb7e60a8640a8d91ae58239c5ed14d8ebeec0b1e95005e1",
+    "coverage_unknown": true
+  },
+  "row_level_required": [
+    "lineage_policy",
+    "lineage_id",
+    "exception_lineage_id",
+    "source_package_id",
+    "source_product",
+    "source_release_date",
+    "source_record_id",
+    "source_exception_included",
+    "exception_included",
+    "coverage_unknown",
+    "provenance_status",
+    "stage_claim_status",
+    "provenance_dictionary_id",
+    "provenance_dictionary_entry_sha256"
+  ],
+  "dictionary_resolved_required": [
+    "upstream_exception_manifest_sha256",
+    "upstream_exception_receipt_sha256",
+    "upstream_parent_receipt_sha256",
+    "exception_evidence_digest",
+    "exception_flags",
+    "publisher_index_consistency",
+    "count_status",
+    "uncertainty_status",
+    "upstream_exception_claim_status",
+    "strict_gate_digest",
+    "fragment_digest"
+  ],
+  "package_receipt_required": [
+    "lineage_policy",
+    "lineage_id",
+    "exception_lineage_id",
+    "source_package_id",
+    "source_product",
+    "source_release_date",
+    "source_exception_included",
+    "upstream_exception_manifest_sha256",
+    "upstream_exception_receipt_sha256",
+    "upstream_parent_receipt_sha256",
+    "exception_flags",
+    "publisher_index_consistency",
+    "count_status",
+    "coverage_unknown",
+    "uncertainty_status",
+    "upstream_exception_claim_status",
+    "stage_claim_status",
+    "strict_gate_digest",
+    "fragment_index_digest"
+  ],
+  "canonical_assertions": [
+    "lineage_policy == EXCEPTION_INCLUDED",
+    "lineage_id == exception_lineage_id == frozen_lineage.lineage_id",
+    "source_package_id == source_product + '/' + source_release_date",
+    "coverage_unknown == true",
+    "provenance_status == EXCEPTION_INCLUDED",
+    "M1.stage_claim_status == NOT_EVALUATED",
+    "M1.candidate_claim_status is absent",
+    "M1.accepted_for_mapping == false",
+    "M1.mapping_input_ready may become true only after machine validation"
+  ],
+  "source_semantics": {
+    "exception_packages": {
+      "source_exception_included": true,
+      "exception_included": true,
+      "upstream_exception_receipt_sha256": "REQUIRED_SHA256",
+      "exception_flags": "NON_EMPTY_ARRAY",
+      "publisher_index_consistency": "HOLD",
+      "count_status": "DECLARED_OBSERVED_MISMATCH",
+      "uncertainty_status": "LIMITED",
+      "upstream_exception_claim_status": "EXCEPTION_INCLUDED_OBSERVED_CLAIM"
+    },
+    "parent_complete_packages": {
+      "source_exception_included": false,
+      "exception_included": true,
+      "upstream_exception_receipt_sha256": "NOT_APPLICABLE",
+      "exception_flags": [],
+      "publisher_index_consistency": "INHERIT_PARENT",
+      "count_status": "INHERIT_PARENT",
+      "uncertainty_status": "INHERIT_PARENT",
+      "upstream_exception_claim_status": "NOT_APPLICABLE"
+    }
+  },
+  "claim_separation": {
+    "M1": {
+      "stage_claim_status": "NOT_EVALUATED",
+      "candidate_claim_status_allowed": false
+    },
+    "M2": {
+      "stage_claim_status": "NOT_EVALUATED",
+      "candidate_claim_status_allowed": false
+    },
+    "M3": {
+      "stage_claim_status": "NOT_EVALUATED",
+      "candidate_claim_status_allowed": false
+    },
+    "M4": {
+      "stage_claim_status": "EXCEPTION_INCLUDED_SCREENING_SIGNAL",
+      "candidate_claim_status_allowed": false
+    },
+    "M5": {
+      "candidate_claim_status_allowed": true,
+      "allowed_candidate_claim_statuses": [
+        "PROVISIONAL_EXCEPTION_INCLUDED",
+        "EXCEPTION_INCLUDED_OBSERVED_CLAIM",
+        "NO_PROVISIONAL_CANDIDATE_UNDER_V0.10"
+      ]
+    }
+  },
+  "failure_layers": {
+    "package_hard_block": [
+      "SOURCE_IDENTITY_DRIFT",
+      "ARCHIVE_INTEGRITY_FAILURE",
+      "ARCHIVE_UNSAFE_STRUCTURE",
+      "XML_INVENTORY_UNBOUND",
+      "XML_NAME_DIGEST_MISMATCH",
+      "INPUT_SET_CONSERVATION_FAILURE",
+      "CONTENT_SAFETY_NOT_ISOLATABLE",
+      "PROVENANCE_CONTRACT_FAILURE"
+    ],
+    "record_hold": [
+      "RECORD_HOLD_MALFORMED_XML",
+      "RECORD_HOLD_REQUIRED_FIELD_MISSING",
+      "RECORD_HOLD_UNSUPPORTED_TYPE",
+      "RECORD_HOLD_FIELD_CONTRACT_FAILURE"
+    ],
+    "record_hold_condition": "The archive member identity and bounded input inventory are already frozen, and the failing record can be isolated without weakening parser or resource safety."
+  },
+  "external_runtime_contract": {
+    "approved_root": "external-data/cnipa-ab-exception-included-downstream-v0.10/01-normalization",
+    "resolve_strict": true,
+    "resolved_path_must_be_within_approved_root": true,
+    "symlink_components_allowed": false,
+    "regular_files_only": true,
+    "bind_fields": [
+      "root_device",
+      "root_inode",
+      "relative_path",
+      "file_device",
+      "file_inode",
+      "bytes",
+      "rows",
+      "schema_digest",
+      "sha256"
+    ],
+    "write_policy": "NO_REPLACE",
+    "collision_policy": "FAIL_OR_QUARANTINE_NEW_ATTEMPT_WITH_TYPED_REASON"
+  }
+}

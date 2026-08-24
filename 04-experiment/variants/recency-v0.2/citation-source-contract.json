@@ -1,0 +1,17 @@
+{
+  "bytes": 2156504596,
+  "filename": "g_us_patent_citation.tsv.zip",
+  "md5": "8adcdfebadad98169faea57c29c9a51f",
+  "required_exact_columns": [
+    "patent_id",
+    "citation_sequence",
+    "citation_patent_id",
+    "citation_date",
+    "record_name",
+    "wipo_kind",
+    "citation_category"
+  ],
+  "source_manifest": "03-data/raw/patentsview-2024/source-manifest.json",
+  "spec_version": "recency-v0.2",
+  "zip_member": "g_us_patent_citation.tsv"
+}

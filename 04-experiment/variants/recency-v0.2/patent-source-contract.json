@@ -1,0 +1,18 @@
+{
+  "bytes": 223192856,
+  "filename": "g_patent.tsv.zip",
+  "md5": "f74fbde4b2adbf980b8e4ed5394f16d2",
+  "required_exact_columns": [
+    "patent_id",
+    "patent_type",
+    "patent_date",
+    "patent_title",
+    "wipo_kind",
+    "num_claims",
+    "withdrawn",
+    "filename"
+  ],
+  "source_manifest": "03-data/raw/patentsview-2024/source-manifest.json",
+  "spec_version": "recency-v0.2",
+  "zip_member": "g_patent.tsv"
+}

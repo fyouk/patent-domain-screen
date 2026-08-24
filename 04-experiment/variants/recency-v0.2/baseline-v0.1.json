@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-08-09T08:50:32+08:00",
+  "final_validator": {
+    "issues": [],
+    "status": "PASS"
+  },
+  "hashes": {
+    "04-experiment/output/pilot-v0.1/run-manifest.json": "139ef7e565c80b2a24bf120c9f90dfbaaa3da2f8519ea9472b53c300e6029862",
+    "04-experiment/output/pilot-v0.1/selection-manifest.json": "56039572e319c058724a1aa3dcdd6782ed08206c9a5130774c2461bb6f583d8e",
+    "05-writing/目标专利域识别报告.md": "fe0b1c494c48023e491116eb31dcf8e61f85aff55f70b66167baf7e7b0e9c83c",
+    "config/screening.toml": "b90b6e22c18ddd12526e5e872995f6605b8a0ba04786b233daad25876535ad90"
+  },
+  "selection_validator": {
+    "issues": [],
+    "status": "PASS"
+  },
+  "spec": "pilot-v0.1"
+}

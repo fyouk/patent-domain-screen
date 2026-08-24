@@ -1,0 +1,42 @@
+# Patent Domain Screen
+
+Auditable screening of patent sets formed from first IPC main-group pairs.
+
+This repository is the source-only public snapshot of a research pilot. It contains the screening and audit code, tests, method specifications, and selected research documentation. Large source datasets, processed tables, local databases, runtime evidence, and lifecycle state are intentionally not included.
+
+## Scope and data boundary
+
+The core pilot uses a frozen USPTO PatentsView final-release snapshot dated 2024-12-31 and treats US granted patents as the observation unit. The results are not a global PATSTAT reproduction and should not be read as a complete technology-domain census.
+
+The repository does not include `03-data/`, `06-runtime/`, or generated result tables. Reproduction on a new machine requires obtaining the relevant public source data independently, placing it outside the Git working tree, and supplying the corresponding project or runtime paths to the commands being used.
+
+The CNIPA acquisition and migration material is retained only as public method/specification context where it is useful for understanding the data contract. It does not grant access to any private account, FTP session, credential, or local data archive.
+
+## Layout
+
+- `00-overview/`: project scope and tool notes.
+- `02-ideation/`: method contracts, screening specifications, and data-boundary notes.
+- `04-experiment/code/`: reusable screening, citation, IPC, provenance, and validation code.
+- `04-experiment/test/`: unit tests and small test fixtures.
+- `04-experiment/variants/`: versioned implementation variants and their tests.
+- `05-writing/`: selected research reports with local machine paths removed.
+- `config/`: frozen screening configuration examples.
+
+## Development
+
+The project requires Python 3.12 or newer and uses `uv` for dependency management.
+
+```bash
+uv sync
+PYTHONDONTWRITEBYTECODE=1 uv run python -m unittest discover -s 04-experiment/test -v
+```
+
+End-to-end runs that require real patent data are deliberately separate from the public source snapshot. Do not place downloaded source packages, processed tables, or runtime databases under version control.
+
+## Research boundaries
+
+IPC/CPC symbols are classification coordinates. A set of patents containing an IPC pair is not automatically a validated technology domain; semantic, historical, family, priority, and citation checks remain separate evidence layers. The public code preserves these distinctions and does not turn a numeric screening result into a broader domain claim.
+
+## License
+
+This initial public snapshot does not include a license. Public visibility does not by itself grant permission to reuse or redistribute the code. A license can be added in a later release after the reuse terms are decided.

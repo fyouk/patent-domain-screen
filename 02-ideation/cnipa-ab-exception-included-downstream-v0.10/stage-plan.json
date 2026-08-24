@@ -1,0 +1,158 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/stage-plan-2",
+  "version": "v0.10",
+  "status": "ACTIVE_M1_SPEC_FROZEN_APPROVED_IMPLEMENTATION_NOT_STARTED",
+  "lifecycle": {
+    "active_task_id": "task-id-placeholder",
+    "active_task_title": "cnipa-ab-exception-included-downstream-v0.10 M1: normalization-with-exception and 109-package composite lineage (narrow contract)",
+    "contract_sha256": "906bc2786204671b2379980ae4e51f0a35373aabe983dad74ac5903ea948cc00",
+    "immediate_predecessor_task_id": "task-id-placeholder",
+    "immediate_predecessor_status": "SUPERSEDED_BEFORE_IMPLEMENTATION",
+    "v09_exception_task_id": "task-id-placeholder",
+    "v09_exception_closed_receipt_id": "task-id-placeholder",
+    "v09_exception_closed_receipt_sha256": "ed0c568fc04de7a02c14e65c2201df2d90272a1396afd9927d8a27be4b47371e",
+    "snapshot_mode": "non-git-full"
+  },
+  "planning_review": {
+    "status": "APPROVE",
+    "reviewed_in_current_session": true,
+    "unresolved_high_findings": 0,
+    "unresolved_medium_findings": 0,
+    "implementation_reviewed": false
+  },
+  "lineage": {
+    "policy": "EXCEPTION_INCLUDED",
+    "lineage_id": "cnipa-ab-exception-included-fb839fdd1acbe3be",
+    "strict_comparison_branch_allowed": false,
+    "coverage_unknown": true,
+    "verified_target_domain_allowed": false,
+    "production_authorized": false,
+    "upstream_exception_manifest_sha256": "fb839fdd1acbe3beefb7e60a8640a8d91ae58239c5ed14d8ebeec0b1e95005e1"
+  },
+  "upstream": {
+    "normalization_task_id": "task-id-placeholder",
+    "normalization_membership_sha256": "9712b221e96b279229467e9436836373069280004707f6fca43205622dfa425b",
+    "normalization_run_manifest_sha256": "46dbac123c41c3e90049a3b8fc164b228a58cb623ed601bceadda6c41953cca1",
+    "normalization_release_audit_sha256": "3295cef8cd8468044b17def0335129368dbdd50c0de4b8c6607f08217cabee31",
+    "existing_complete_packages": 105,
+    "existing_complete_planned_xml": 2418889,
+    "membership_a_packages": 104,
+    "membership_b_packages": 5
+  },
+  "exception_packages": [
+    {
+      "package_id": "A/20240816",
+      "observed_xml_count": 23674,
+      "exception_receipt_sha256": "1cf91069cc81d587fe42268da68cb2a00535834f11afaaf26cf178772f411cb4",
+      "publisher_index_consistency": "HOLD",
+      "count_status": "DECLARED_OBSERVED_MISMATCH",
+      "coverage_unknown": true
+    },
+    {
+      "package_id": "A/20250418",
+      "observed_xml_count": 20820,
+      "exception_receipt_sha256": "10b67f32a7fc43fc41e9332755604f621caf8dd28994066ee0117b9fb15c5c20",
+      "publisher_index_consistency": "HOLD",
+      "count_status": "DECLARED_OBSERVED_MISMATCH",
+      "coverage_unknown": true
+    },
+    {
+      "package_id": "A/20251003",
+      "observed_xml_count": 21347,
+      "exception_receipt_sha256": "43944e8bd0a5bec7498f31dee3227448a7a6a1666785ebf16380972c97919376",
+      "publisher_index_consistency": "HOLD",
+      "count_status": "DECLARED_OBSERVED_MISMATCH",
+      "coverage_unknown": true
+    },
+    {
+      "package_id": "A/20251128",
+      "observed_xml_count": 25954,
+      "exception_receipt_sha256": "daf644374011b59c78d7279c545564d34b27d3764bdd46c575985142741c47b3",
+      "publisher_index_consistency": "HOLD",
+      "count_status": "DECLARED_OBSERVED_MISMATCH",
+      "coverage_unknown": true
+    }
+  ],
+  "frozen_counts": {
+    "exception_package_count": 4,
+    "exception_observed_xml_count": 91795,
+    "composite_package_count": 109,
+    "composite_planned_xml_count": 2510684
+  },
+  "provenance_schema": {
+    "path": "02-ideation/cnipa-ab-exception-included-downstream-v0.10/01-normalization/provenance-schema.json",
+    "sha256": "b5aa4ffa7e79258c1ab8f44c237f67342b77775e4ab9788866f737018543cd07",
+    "schema_version": "cnipa-ab-exception-included-downstream-v0.10/provenance-envelope-1",
+    "authority": "CANONICAL_FOR_ROW_DICTIONARY_RECEIPT_AND_VALIDATOR",
+    "lineage_equality_required": true,
+    "one_hop_dictionary_resolution_only": true
+  },
+  "mapping_transition": {
+    "machine_ready_field": "mapping_input_ready",
+    "machine_ready_value_after_validation": true,
+    "accepted_for_mapping_in_m1_artifacts": false,
+    "authorization_source": "M1_CODEX_FLOW_PASS_RECEIPT_WITH_HUMAN_REVIEW_PASS",
+    "new_m2_task_required": true
+  },
+  "stages": [
+    {
+      "id": "M1",
+      "name": "normalization-with-exception",
+      "status": "ACTIVE_SPEC_FROZEN_IMPLEMENTATION_NOT_STARTED",
+      "authorized_write_scope": true,
+      "requires": [
+        "v0.9 exception task CLOSED with fresh PASS",
+        "exact four-package membership",
+        "typed hard-block gates",
+        "TDD before implementation"
+      ],
+      "success": [
+        "91795 observed XML conserved across pass, hold, and explicit exclusion",
+        "four EXCEPTION_INCLUDED_COMPLETE receipts and zero package hard blocks",
+        "109-package composite lineage with 2510684 planned XML",
+        "all fragment path, rows, bytes, schema, and SHA-256 evidence validated",
+        "mapping_input_ready true, accepted_for_mapping false, and all later authorizations false"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "A-B harmonization and mapping",
+      "status": "PENDING_NOT_AUTHORIZED",
+      "authorized_write_scope": false,
+      "requires": ["M1 fresh PASS receipt and human approval"]
+    },
+    {
+      "id": "M3",
+      "name": "citation resolution",
+      "status": "PENDING_NOT_AUTHORIZED",
+      "authorized_write_scope": false,
+      "requires": ["M2 fresh PASS receipt and human approval"]
+    },
+    {
+      "id": "M4",
+      "name": "restricted observed screening",
+      "status": "PENDING_NOT_AUTHORIZED",
+      "authorized_write_scope": false,
+      "requires": ["M3 fresh PASS receipt", "screening spec frozen before ranking"]
+    },
+    {
+      "id": "M5",
+      "name": "restricted candidate claim",
+      "status": "PENDING_NOT_AUTHORIZED",
+      "authorized_write_scope": false,
+      "requires": ["M4 fresh PASS receipt", "independent human review"]
+    }
+  ],
+  "allowed_final_claim_statuses": [
+    "PROVISIONAL_EXCEPTION_INCLUDED",
+    "EXCEPTION_INCLUDED_OBSERVED_CLAIM",
+    "NO_PROVISIONAL_CANDIDATE_UNDER_V0.10"
+  ],
+  "forbidden_claims": [
+    "VERIFIED_TARGET_DOMAIN",
+    "COMPLETE_CNIPA_HISTORY",
+    "COMPLETE_THREE_YEAR_FORWARD_CITATION",
+    "FAMILY_RESOLVED",
+    "PRODUCTION_AUTHORIZED"
+  ]
+}

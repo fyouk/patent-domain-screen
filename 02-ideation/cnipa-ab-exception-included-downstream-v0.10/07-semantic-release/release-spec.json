@@ -1,0 +1,198 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m7-release-spec-1",
+  "version": "v0.10",
+  "stage": "M7_SEMANTIC_BOUNDARY_FINAL_STATUS_AND_TOTAL_VALIDATION",
+  "objective": "Audit the preregistered structural sample without promoting it, publish exactly one final status under the frozen decision table, and close the M0-M7 evidence chain.",
+  "lifecycle": {
+    "project_id": "project-id-placeholder",
+    "task_id": "task-id-placeholder",
+    "contract_sha256": "eaa8071fb0fc73b0c85f696889dfaace9305b87466e89a5bed694b4e7d5e62e5",
+    "predecessor_task_id": "task-id-placeholder",
+    "predecessor_pass_receipt_id": "task-id-placeholder",
+    "predecessor_pass_receipt_sha256": "80ceb955ba0fa8104c22ab089719296c7d7ae52dd758d4c503375c571364e79e"
+  },
+  "frozen_contracts": {
+    "plan_path": "02-ideation/cnipa-ab-exception-included-downstream-v0.10/v0.10-plan-v3.md",
+    "plan_sha256": "d7666db25e2fdaafb528356f99dc71d93ab23da6bb005ef22e611d53b73671ad",
+    "method_contract_path": "02-ideation/cnipa-ab-exception-included-downstream-v0.10/00-method-contract/method-contract.json",
+    "method_contract_sha256": "4c57edf7dee8f9482660e9c48d90c9a21643e0563069747abc33367aa4337ac2",
+    "final_status_contract_path": "02-ideation/cnipa-ab-exception-included-downstream-v0.10/00-method-contract/final-status-contract.json",
+    "final_status_contract_sha256": "b506e1cf68fc76bc05a2063d85024cf42738e96b46c8b0666dc41226b047af49"
+  },
+  "m6_authority": {
+    "pair_count": 537110,
+    "fail_count": 537109,
+    "not_evaluable_count": 1,
+    "explicit_exclusion_count": 0,
+    "primary_pass_count": 0,
+    "primary_candidate_member_count": 0,
+    "primary_ranking_authorized": false,
+    "primary_ranking_published": false,
+    "final_status_published": false,
+    "unique_not_evaluable_pair_id": "B24B13 × B25J11"
+  },
+  "final_status_decision": {
+    "allowed_statuses": [
+      "CANDIDATE_FOUND_UNDER_V0_10",
+      "NO_CANDIDATE_PASSES_V0_10",
+      "NOT_EVALUABLE_UNDER_ORIGINAL_SPEC"
+    ],
+    "selected_status": "NOT_EVALUABLE_UNDER_ORIGINAL_SPEC",
+    "selected_before_semantic_labeling": true,
+    "decision_reason": "AT_LEAST_ONE_CORE_GATE_IS_NOT_EVALUABLE",
+    "blocking_dimensions": [
+      "IPC_ROLE_RESOLUTION",
+      "AUTHORITATIVE_IPC_CONCORDANCE_AND_RECLASSIFICATION",
+      "PRE_ORIGIN_FIVE_YEAR_COMPONENT_HISTORY",
+      "COMPLETE_THREE_YEAR_FORWARD_CITATION_WINDOWS"
+    ],
+    "semantic_audit_may_change_selected_status": false,
+    "structural_annex_may_change_selected_status": false,
+    "empty_primary_tables_may_be_interpreted_as_no_candidate": false
+  },
+  "semantic_sample": {
+    "source": "external-data/cnipa-ab-exception-included-downstream-v0.10/06-screening/structural-review-sample.parquet",
+    "source_rows": 51,
+    "unique_pair_count": 26,
+    "sample_reselection_allowed": false,
+    "sample_rows_must_be_preserved": true,
+    "duplicate_pair_across_strata_must_be_preserved_in_crosswalk": true,
+    "annex_label_required": "STRUCTURAL_APPROXIMATION_APPENDIX_ONLY",
+    "may_promote_primary_candidate": false
+  },
+  "representative_member_sampling": {
+    "unit": "UNIQUE_SAMPLE_PAIR_X_REPRESENTATIVE_SLOT",
+    "maximum_slots_per_pair": 5,
+    "slots_in_order": [
+      "EARLIEST_EVENT_DATE",
+      "ORIGIN_COHORT_DETERMINISTIC",
+      "MIDDLE_EVENT_DATE",
+      "LATEST_EVENT_DATE",
+      "EXCEPTION_EXPOSED_OR_HASH_FALLBACK"
+    ],
+    "tie_break": [
+      "event_date ASC",
+      "publication_id_standard ASC",
+      "pair_member_id ASC"
+    ],
+    "deduplicate_same_member_across_slots": true,
+    "sample_member_is_not_candidate_member": true,
+    "candidate_member_output_remains_schema_valid_zero_rows": true
+  },
+  "text_source": {
+    "canonical_identity_bridge": "M3_CANONICAL_B_UNIVERSE",
+    "text_fragments": "M2_CANONICAL_B_DOCUMENT_SOURCE_FRAGMENTS",
+    "join_keys": [
+      "canonical_package_id",
+      "source_record_id"
+    ],
+    "required_fields": [
+      "title",
+      "abstract"
+    ],
+    "raw_zip_read_required": false,
+    "source_fragments_are_read_only": true,
+    "missing_title_or_abstract": "TEXT_HOLD",
+    "missing_text_may_be_labeled_out": false
+  },
+  "semantic_labels": {
+    "allowed": [
+      "IN",
+      "ADJACENT",
+      "OUT",
+      "HOLD"
+    ],
+    "IN": "The title or abstract expresses a functional intersection consistent with both IPC main groups.",
+    "ADJACENT": "One main group dominates, while the other is a plausible enabling, implementation, or neighboring function.",
+    "OUT": "Available text affirmatively shows incidental co-classification or an unrelated function; missing or ambiguous text is insufficient.",
+    "HOLD": "Text, translation, role, classification, applicant, batch, or family evidence is unavailable or materially ambiguous.",
+    "automatic_keyword_label_may_be_final": false,
+    "human_review_required": true
+  },
+  "boundary_audit": {
+    "dimensions": [
+      "FUNCTIONAL_NARRATIVE",
+      "REPRESENTATIVE_PATENTS",
+      "IN_ADJACENT_OUT_HOLD",
+      "IPC_VERSION_AND_OLD_CODE_RISK",
+      "INDEXING_CODE_RISK",
+      "APPLICANT_CONCENTRATION",
+      "SINGLE_APPLICANT_OR_BATCH_RISK",
+      "FAMILY_OR_CONTINUATION_DUPLICATION_RISK",
+      "EXCEPTION_PACKAGE_EXPOSURE",
+      "FALSE_POSITIVE_AND_RECALL_RISK"
+    ],
+    "applicant_data_not_frozen": "HOLD",
+    "family_resolution_incomplete": "HOLD",
+    "classification_concordance_incomplete": "HOLD",
+    "unknown_may_be_inferred_as_out": false,
+    "audit_is_descriptive_not_promotional": true
+  },
+  "formal_outputs": {
+    "external_root": "external-data/cnipa-ab-exception-included-downstream-v0.10/07-semantic-release",
+    "parquet": {
+      "semantic_sample_crosswalk": "semantic-sample-crosswalk.parquet",
+      "representative_members": "representative-members.parquet",
+      "boundary_member_labels": "boundary-member-labels.parquet",
+      "semantic_pair_audit": "semantic-pair-audit.parquet",
+      "final_disposition_ledger": "final-disposition-ledger.parquet",
+      "final_candidate_members": "final-candidate-members.parquet"
+    },
+    "zero_row_candidate_output_must_be_schema_valid": true,
+    "no_replace": true,
+    "validated_resume_only": true,
+    "project_large_artifacts_allowed": false
+  },
+  "cross_stage_validation": {
+    "stages": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "fresh_pass_receipt_required_for_closed_predecessors": true,
+    "artifact_path_bytes_sha_schema_rows_required": true,
+    "package_totals": {
+      "A": 224,
+      "B": 229,
+      "total": 453
+    },
+    "pair_count": 537110,
+    "pair_member_count": 6189033,
+    "final_report_must_match_machine_status": true,
+    "final_hashes_recomputed_after_last_edit": true
+  },
+  "v0_11_data_gap_handoff": {
+    "required": true,
+    "does_not_execute_external_acquisition": true,
+    "required_lines": [
+      "PRE_2023_10_CNIPA_OR_EQUIVALENT_HISTORY",
+      "FUTURE_CITING_B_TO_EACH_MEMBER_THREE_YEAR_MATURITY",
+      "AUTHORITATIVE_IPC_ROLE_INTRODUCTION_AND_OLD_NEW_CONCORDANCE",
+      "DOCDB_OR_INPADOC_FAMILY_AND_GLOBAL_PRIORITY",
+      "APPLICANT_OR_ASSIGNEE_IDENTITY_FOR_CONCENTRATION_AND_BATCH_AUDIT",
+      "UNRESOLVED_CITATION_IDENTIFIER_AND_COVERAGE_TYPES"
+    ],
+    "authorization_or_cost_decisions_remain_human": true,
+    "v0_10_may_be_rewritten": false
+  },
+  "authority": {
+    "m7_execution_authorized": true,
+    "final_status_publication_authorized": true,
+    "final_status_published": false,
+    "bounded_candidate_selected": false,
+    "candidate_domain_claimed": false,
+    "historical_universe_complete": false,
+    "family_resolution_complete": false,
+    "priority_resolution_complete": false,
+    "citation_resolution_complete": false,
+    "newness_evidence_ready": false,
+    "citation_evidence_ready": false,
+    "verified_target_domain": false,
+    "production_authorized": false
+  }
+}

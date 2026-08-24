@@ -1,0 +1,152 @@
+{
+  "schema_version": "cnipa-ab-exception-included-downstream-v0.10/m4-role-publication-amendment-1",
+  "task_id": "task-id-placeholder",
+  "contract_sha256": "3902da000842be357030ee63823f14f8ee15c887741cd6e0eb73c38812e1e8ce",
+  "base_origin_spec_sha256": "5f9004e5dd1dde6fdeaa4afacd3b86f5e9255b5a2326c70c29afe806d60a60e3",
+  "input_binding_amendment_sha256": "e005e39f43e6f6d248163a14dfbaff2d3b0694199ccfbd28036689eaf10916e8",
+  "a_pair_prehistory_amendment_sha256": "cb13e62d7b3823c9fba37de8813ca87fcd4adf193f9a4c946d959e55d0c420fe",
+  "amendment_kind": "RESOURCE_AND_PUBLICATION_PROTOCOL_ONLY",
+  "reason": "the no-sort full-width role COPY still exhausted 5.9 GiB of the frozen 6 GiB DuckDB spill cap before any formal Parquet was committed; role publication must therefore bound every physical scan and exact comparison by the frozen canonical package inventory",
+  "frozen_before_any_formal_m4_parquet": true,
+  "prior_failed_attempts": [
+    {
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/attempts/failed-attempt-e0df78e925bbfe3f82e11278.json",
+      "sha256": "d658a2f4d17a0f6751e0ff86293e3aaa98ff0e8f24529b484cdcf38d8fe09d32"
+    },
+    {
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/attempts/failed-attempt-81383c37f100004189612b49.json",
+      "sha256": "29d36a52793bdfb21d9a4b5c118204b36092c3e904fc2134a6f6bf917196a047"
+    },
+    {
+      "path": "external-data/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/attempts/failed-attempt-7596939b0c9e0272ac7c70e8.json",
+      "sha256": "c662864688d6256db77961b8f49b03ff13b68bb105a198bbef63f44f4d7bfa0e",
+      "failure_stage": "ROLE_COPY_TO_STAGED_PARQUET",
+      "observed_temp_use": "5.9 GiB of 6.0 GiB"
+    }
+  ],
+  "quarantined_pre_amendment_input": {
+    "path": "06-runtime/cnipa-ab-exception-included-downstream-v0.10/04-ipc-origin/attempts/input-pre-partitioned-role-a980f4d7eaca1849.json",
+    "bytes": 7466682,
+    "sha256": "a980f4d7eaca184941c467ace4e711ff420a2bc4cd648202aaac0f9a18730336",
+    "execution_content_digest": "adb09cf1e34d5d79e223bec14bdc2c6dd0586f020d7647a0f9f41a3864afa74c",
+    "quarantine_receipt_sha256": "18c17e5271abfa722c479b82c2487b6f477c7d40f4949c0d65895e27fc499a27"
+  },
+  "formal_state_before_amendment": {
+    "formal_parquets_published": 0,
+    "formal_run_manifest_published": false,
+    "formal_component_manifests_published": 0,
+    "formal_audit_published": false,
+    "formal_evidence_manifest_published": false
+  },
+  "package_inventory": {
+    "partition_keys": [
+      "source_product",
+      "canonical_package_id"
+    ],
+    "package_count": 453,
+    "expected_total_rows": 25986359,
+    "maximum_expected_package_rows": 144517,
+    "maximum_expected_package_id": "A/20250218",
+    "maximum_source_fragments_per_package": 38,
+    "simple_count_inventory_sha256": "725eca64f465a32150f3a4eaff9be0d824c1056f995e7e5aebb1f1d4a2951422",
+    "full_inventory_sha256": "78fb4a263c22f00768450cf87d7f41612275249d5fa66ff890a32d7ac04233b2",
+    "full_inventory_digest_fields": [
+      "source_product",
+      "canonical_package_id",
+      "source_paths",
+      "source_fragment_sha256s",
+      "source_rows",
+      "source_fragment_count",
+      "overlay_paths",
+      "overlay_sha256s",
+      "overlay_rows",
+      "overlay_fragment_count"
+    ],
+    "full_inventory_must_be_rebuilt_from_frozen_m2_registry": true,
+    "directory_glob_or_runtime_discovery_allowed": false,
+    "source_rows_must_equal_overlay_rows_per_package": true,
+    "all_package_rows_must_sum_to_expected_total": true
+  },
+  "bounded_role_projection": {
+    "global_role_view_with_outer_package_predicate_is_sufficient": false,
+    "each_package_uses_exact_registry_source_path_list": true,
+    "each_package_uses_exact_registry_overlay_path_list": true,
+    "scoped_source_and_overlay_reads_are_required": true,
+    "canonical_document_and_mapping_inputs_must_be_package_filtered": true,
+    "package_row_hard_limit": 150000,
+    "package_order": [
+      "source_product ASC",
+      "canonical_package_id ASC"
+    ],
+    "within_package_order": [
+      "source_fragment_sha256 ASC",
+      "source_row_ordinal ASC",
+      "ipc_observation_id ASC"
+    ],
+    "global_order_by_allowed": false
+  },
+  "single_file_streaming_output": {
+    "formal_relative_path": "ipc-role-assignments.parquet",
+    "attempt_candidate_required": true,
+    "writer": "PYARROW_PARQUET_WRITER_FROM_DUCKDB_RECORD_BATCH_READER",
+    "record_batch_rows": 25000,
+    "read_all_or_full_arrow_table_allowed": false,
+    "compression": "zstd",
+    "compression_level": 3,
+    "write_statistics": true,
+    "dictionary_encoding": true,
+    "one_row_group_may_cross_package_boundary": false,
+    "schema_is_frozen_from_empty_role_projection_before_first_package": true,
+    "every_reader_and_batch_schema_must_equal_frozen_schema": true
+  },
+  "exact_validation": {
+    "candidate_identity_requires_rows_bytes_sha256_schema_and_fields": true,
+    "candidate_package_inventory_must_equal_frozen_inventory": true,
+    "candidate_content_comparison": "BIDIRECTIONAL_EXCEPT_ALL_PER_CANONICAL_PACKAGE",
+    "resume_content_comparison": "BIDIRECTIONAL_EXCEPT_ALL_PER_CANONICAL_PACKAGE",
+    "validator_content_comparison": "INDEPENDENT_BIDIRECTIONAL_EXCEPT_ALL_PER_CANONICAL_PACKAGE",
+    "single_full_width_except_all_allowed": false,
+    "unexpected_or_missing_package_allowed": false,
+    "row_group_package_statistics_must_not_cross_package_boundaries": true,
+    "global_ipc_observation_id_uniqueness_must_remain_verified": true
+  },
+  "publication": {
+    "single_writer_lock_must_cover_candidate_write_validation_hard_link_and_final_manifests": true,
+    "formal_publish_primitive": "DIRECTORY_FD_HARD_LINK_NO_REPLACE",
+    "candidate_and_formal_target_must_share_device": true,
+    "symlink_allowed": false,
+    "replace_or_unlink_existing_formal_target_allowed": false,
+    "existing_target_must_pass_identical_partitioned_validation_before_resume": true,
+    "partial_formal_bundle_must_be_recorded_in_failure_receipt": true
+  },
+  "resource_contract": {
+    "memory_limit": "14GB",
+    "max_temp_directory_size": "6GiB",
+    "threads": 2,
+    "minimum_free_bytes": 53687091200,
+    "output_budget_bytes": 4294967296,
+    "spill_budget_bytes": 6442450944,
+    "pair_scratch_budget_bytes": 2147483648,
+    "full_build_start_minimum_free_bytes": 66571993088,
+    "resource_limits_changed_by_amendment": false
+  },
+  "scientific_semantics": {
+    "ipc_role_rules_changed": false,
+    "a_b_universe_roles_changed": false,
+    "event_time_changed": false,
+    "component_history_thresholds_changed": false,
+    "origin_window_changed": false,
+    "concordance_authority_changed": false,
+    "pair_dispositions_changed": false,
+    "newness_evidence_ready_can_be_upgraded_by_resource_success": false
+  },
+  "authority": {
+    "historical_universe_complete": false,
+    "family_resolution_complete": false,
+    "citation_resolution_complete": false,
+    "screening_authorized": false,
+    "candidate_domain_claimed": false,
+    "verified_target_domain": false,
+    "production_authorized": false
+  }
+}
