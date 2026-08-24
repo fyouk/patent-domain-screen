@@ -21,6 +21,7 @@ The CNIPA acquisition and migration material is retained only as public method/s
 - `04-experiment/variants/`: versioned implementation variants and their tests.
 - `04-experiment/variants/cnipa-portable-v0.1/`: portable source-only refactor of the external CNIPA visible-sequence pilot scripts.
 - `04-experiment/variants/cnipa-preprocess-portable-v0.1/`: read-only source, archive, and multipart safety contracts extracted from the A-package preprocess boundary.
+- `04-experiment/variants/cnipa-normalization-portable-v0.1/`: contract-only A/B membership, capacity, and terminal-audit layer extracted from the v0.9 normalization boundary.
 - `05-writing/`: selected research reports with local machine paths removed.
 - `config/`: frozen screening configuration examples.
 
@@ -38,6 +39,8 @@ End-to-end runs that require real patent data are deliberately separate from the
 The CNIPA portable variant can be tested without real data using its synthetic Parquet fixture. It accepts explicit input, citation, and output roots; the original external Data runtime is not required for the unit-test path.
 
 The CNIPA preprocess portable variant is also tested entirely with synthetic ZIP fixtures. Its CLI only inspects source archives and companion layouts; it does not download, normalize, or publish real CNIPA data.
+
+The CNIPA normalization portable variant currently covers source-bound membership and audit contracts only. It does not claim to normalize real XML or publish a production release.
 
 ## Research boundaries
 
