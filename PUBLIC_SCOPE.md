@@ -7,7 +7,7 @@ This file records what the first public repository snapshot contains and omits.
 - Core screening, citation, IPC, provenance, validation, and streaming code.
 - Unit tests and small synthetic or schema-level fixtures.
 - Versioned source variants where the source can be read without local credentials or data archives.
-- The retained versioned implementations are `recency-v0.2`, `cnipa-portable-v0.1`, `cnipa-preprocess-portable-v0.1`, and the new contract-only `cnipa-normalization-portable-v0.1`; the general core pipeline remains under `04-experiment/code/`.
+- The retained versioned implementations are `recency-v0.2`, `cnipa-portable-v0.1`, `cnipa-preprocess-portable-v0.1`, and the new `cnipa-normalization-portable-v0.1`; the general core pipeline remains under `04-experiment/code/`.
 - Method contracts, screening specifications, and selected research reports after local-path redaction.
 - Dependency and configuration declarations.
 
@@ -19,7 +19,7 @@ This file records what the first public repository snapshot contains and omits.
 - `.codex/`: task state, handoffs, lifecycle contracts, and acceptance receipts.
 - Local virtual environments, browser state, caches, private literature copies, and work notes.
 
-The first snapshot intentionally excludes operational acquisition variants and the M7 downstream implementation that are coupled to a local CNIPA archive, M6/M7 runtime manifests, or lifecycle state. This includes the A/B acquisition, onboarding, migration, multipart, visible-sequence, B-expansion, and M7 downstream code variants. The portable `cnipa-portable-v0.1` package, read-only `cnipa-preprocess-portable-v0.1` contracts, and contract-only `cnipa-normalization-portable-v0.1` are the first refactored exceptions: they contain only configurable source code and synthetic tests, not the original external runtime or any real outputs. The remaining executable variants stay local and may be prepared for later releases after their input roots, runtime roots, and public reproducibility contracts are made portable.
+The first snapshot intentionally excludes operational acquisition variants and the M7 downstream implementation that are coupled to a local CNIPA archive, M6/M7 runtime manifests, or lifecycle state. This includes the A/B acquisition, onboarding, migration, multipart, visible-sequence, B-expansion, and M7 downstream code variants. The portable `cnipa-portable-v0.1` package, read-only `cnipa-preprocess-portable-v0.1` contracts, and `cnipa-normalization-portable-v0.1` contracts plus synthetic XML adapter are the first refactored exceptions: they contain only configurable source code and synthetic tests, not the original external runtime or any real outputs. The remaining executable variants stay local and may be prepared for later releases after their input roots, runtime roots, and public reproducibility contracts are made portable.
 
 ## Reproducibility statement
 

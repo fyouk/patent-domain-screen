@@ -40,7 +40,7 @@ The CNIPA portable variant can be tested without real data using its synthetic P
 
 The CNIPA preprocess portable variant is also tested entirely with synthetic ZIP fixtures. Its CLI only inspects source archives and companion layouts; it does not download, normalize, or publish real CNIPA data.
 
-The CNIPA normalization portable variant currently covers source-bound membership and audit contracts only. It does not claim to normalize real XML or publish a production release.
+The CNIPA normalization portable variant covers source-bound membership, audit contracts, and a synthetic nested ZIP/XML adapter. It does not claim complete coverage of the real CNIPA XML schema or publish a production release.
 
 ## Research boundaries
 
