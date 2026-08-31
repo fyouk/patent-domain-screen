@@ -1,0 +1,99 @@
+{
+  "schema_version": "cn-ipc-main-group-target-pools-v0.1/spec-1",
+  "approval": {
+    "approved_on": "2026-08-31",
+    "approved_boundary": "SINGLE_PRIMARY_IPC_MAIN_GROUP",
+    "threshold_adjustment_authorized": true
+  },
+  "objective": "FIND_CLASSIFICATION_DEFINED_DA_TARGET_POOLS_WITH_RECENT_ADMINISTRATIVE_CODES_AND_RECENT_MEMBER_APPLICATIONS",
+  "universe": {
+    "source": "YEAR_PARTITIONED_1985_2025_11_COMMUNITY_CN_PATENT_CSV_RAR",
+    "unit": "DISTINCT_APPLICATION_WITH_AT_LEAST_ONE_CANONICAL_CN_INVENTION_GRANT_PUBLICATION",
+    "grant_kinds": ["B", "C"],
+    "application_counted_once": true,
+    "filing_date_clock": "EARLIEST_UNCONFLICTED_APPLICATION_FILING_DATE",
+    "year_partition_is_origin_clock": false
+  },
+  "boundary": {
+    "unit": "ONE_STRUCTURED_PRIMARY_IPC_MAIN_GROUP",
+    "source_field": "IPC主分类号",
+    "full_ipc_list_fallback_allowed": false,
+    "secondary_ipc_membership_allowed": false,
+    "multiple_primary_main_groups": "HOLD",
+    "missing_or_invalid_primary_ipc": "HOLD",
+    "missing_primary_on_any_retained_grant_document": "HOLD",
+    "pair_construction_allowed": false,
+    "portfolio_union_allowed": false
+  },
+  "wipo_code_vintage": {
+    "edition": "2025.01",
+    "snapshot_date": "2025-01-01",
+    "recent_first_classifying_start": "2015-01-01",
+    "very_recent_first_classifying_start": "2020-01-01",
+    "required_scheme_entry_type": "K",
+    "required_entry_type_at_snapshot": "K",
+    "classifying_history_must_be_contiguous_from_first_K": true,
+    "warning_is_blocking_for_present_day_classification_pool": false,
+    "warning_lineage_status": "HOLD",
+    "historical_rcl_lineage_audited": false,
+    "historical_rcl_status": "HISTORICAL_RCL_NOT_AUDITED",
+    "historical_rcl_is_blocking_for_classification_pool": false,
+    "code_vintage_is_technology_origin": false
+  },
+  "member_recency": {
+    "recent_filing_start": "2020-01-01",
+    "recent_filing_end": "2024-12-31",
+    "minimum_recent_share": 0.5,
+    "maximum_pre_code_filing_share": 0.15,
+    "2025_filing_is_in_primary_recent_cohort": false
+  },
+  "scale_tiers": {
+    "A": {
+      "minimum_total_applications": 1000,
+      "minimum_recent_applications": 500
+    },
+    "B": {
+      "minimum_total_applications": 500,
+      "minimum_recent_applications": 250
+    },
+    "WATCHLIST": {
+      "minimum_total_applications": 200,
+      "minimum_recent_applications": 100
+    }
+  },
+  "statuses": {
+    "candidate_a": "IPC_MAIN_GROUP_TARGET_POOL_CANDIDATE_A",
+    "candidate_b": "IPC_MAIN_GROUP_TARGET_POOL_CANDIDATE_B",
+    "watchlist": "IPC_MAIN_GROUP_TARGET_POOL_WATCHLIST",
+    "code_hold": "IPC_MAIN_GROUP_CODE_VINTAGE_HOLD",
+    "member_recency_fail": "IPC_MAIN_GROUP_MEMBER_RECENCY_FAIL",
+    "scale_fail": "IPC_MAIN_GROUP_SCALE_INSUFFICIENT"
+  },
+  "sensitivity_configuration": {
+    "strict_warning_blocking": {
+      "warning_blocks_code_vintage": true,
+      "maximum_pre_code_filing_share": 0.1
+    },
+    "approved_operational": {
+      "warning_blocks_code_vintage": false,
+      "warning_lineage_status": "HOLD",
+      "maximum_pre_code_filing_share": 0.15
+    },
+    "interpretation": "The operational result is exploratory and both configurations must be reported."
+  },
+  "claim_boundaries": {
+    "classification_pool_is_COM_domain": false,
+    "classification_pool_is_natural_technology_domain": false,
+    "recent_code_is_new_technology": false,
+    "recent_members_prove_emergence": false,
+    "candidate_pool_is_verified_DA_benefit": false,
+    "candidate_pool_is_ready_for_exploratory_DA": true
+  },
+  "provenance": {
+    "input_hashes_required": true,
+    "wipo_member_md5_required": true,
+    "runtime_code_sha256_required": true,
+    "uv_lock_sha256_required": true,
+    "resume_on_input_or_code_drift": false
+  }
+}

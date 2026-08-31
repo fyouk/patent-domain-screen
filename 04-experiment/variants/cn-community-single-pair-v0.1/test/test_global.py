@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import asdict
 import sys
 import tempfile
 import unittest
@@ -155,6 +156,12 @@ class GlobalNormalizationTests(unittest.TestCase):
 
             grants = pq.read_table(output / "canonical-grants.parquet").to_pylist()
             ipc = pq.read_table(output / "patent-ipc.parquet").to_pylist()
+            primary_ipc = pq.read_table(
+                output / "patent-primary-ipc.parquet"
+            ).to_pylist()
+            audit = pq.read_table(
+                output / "global-audit-metrics.parquet"
+            ).to_pylist()
             self.assertEqual(result.canonical_grant_count, 3)
             self.assertEqual(len(grants), 3)
             grants_by_id = {row["patent_id"]: row for row in grants}
@@ -171,9 +178,121 @@ class GlobalNormalizationTests(unittest.TestCase):
             self.assertEqual(
                 {row["ipc_main_group"] for row in ipc}, {"B22F9", "C22C1"}
             )
+            self.assertEqual(
+                {
+                    (row["patent_id"], row["primary_ipc_main_group"])
+                    for row in primary_ipc
+                },
+                {
+                    ("CN112345678B", "B22F9"),
+                    ("CN112345681B", "B22F9"),
+                    ("CN112345682B", "B22F9"),
+                },
+            )
             self.assertEqual(result.patent_ipc_count, 4)
+            self.assertEqual(result.primary_ipc_count, 3)
+            self.assertEqual(result.held_primary_ipc_count, 0)
             self.assertEqual(result.held_identity_group_count, 1)
             self.assertEqual(result.invalid_citation_observation_count, 1)
+            self.assertEqual(audit, [asdict(result)])
+
+    def test_holds_missing_or_ambiguous_primary_ipc_without_full_ipc_fallback(self):
+        from cn_single_pair.global_tables import build_global_tables
+
+        common = {
+            "source_partition": "2022",
+            "patent_type": "发明授权",
+            "filing_date": "2021-01-01",
+            "publication_date": "2022-01-01",
+            "grant_publication_date": "2022-01-01",
+            "ipc_symbols": "A01B1/00;C22C1/04",
+            "title": "primary hold",
+            "forward_citation_count": None,
+        }
+        observations = [
+            {
+                **common,
+                "source_record_id": "2022:1",
+                "application_id": "CN202110000001.0",
+                "publication_id": "CN114000001B",
+                "grant_publication_id": "CN114000001B",
+                "primary_ipc_symbol": None,
+            },
+            {
+                **common,
+                "source_record_id": "2022:2",
+                "application_id": "CN202110000002.0",
+                "publication_id": "CN114000002B",
+                "grant_publication_id": "CN114000002B",
+                "primary_ipc_symbol": "A01B1/00;C22C1/04",
+            },
+            {
+                **common,
+                "source_record_id": "2022:3",
+                "application_id": "CN202110000003.0",
+                "publication_id": "CN114000003B",
+                "grant_publication_id": "CN114000003B",
+                "primary_ipc_symbol": "NOT-IPC",
+            },
+            {
+                **common,
+                "source_record_id": "2022:4",
+                "application_id": "CN202110000004.0",
+                "publication_id": "CN114000004B",
+                "grant_publication_id": "CN114000004B",
+                "primary_ipc_symbol": "A01B0/00",
+            },
+            {
+                **common,
+                "source_record_id": "2022:5",
+                "application_id": "CN202110000005.0",
+                "publication_id": "CN114000005B",
+                "grant_publication_id": "CN114000005B",
+                "primary_ipc_symbol": "A00B1/00",
+            },
+            {
+                **common,
+                "source_record_id": "2022:6",
+                "application_id": "CN202110000006.0",
+                "publication_id": "CN114000006B",
+                "grant_publication_id": "CN114000006B",
+                "primary_ipc_symbol": "A01B10000/00",
+            },
+        ]
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "observations.parquet"
+            output = root / "global"
+            pq.write_table(pa.Table.from_pylist(observations), source)
+
+            result = build_global_tables(
+                observation_paths=(source,), output_root=output
+            )
+
+            self.assertEqual(
+                pq.read_table(output / "patent-primary-ipc.parquet").num_rows,
+                0,
+            )
+            conflicts = {
+                row["patent_id"]: row["primary_ipc_status"]
+                for row in pq.read_table(
+                    output / "primary-ipc-conflicts.parquet"
+                ).to_pylist()
+            }
+            self.assertEqual(
+                conflicts,
+                {
+                    "CN114000001B": "MISSING",
+                    "CN114000002B": "MULTIPLE_VALID",
+                    "CN114000003B": "INVALID_TOKEN",
+                    "CN114000004B": "INVALID_TOKEN",
+                    "CN114000005B": "INVALID_TOKEN",
+                    "CN114000006B": "INVALID_TOKEN",
+                },
+            )
+            self.assertEqual(result.primary_ipc_count, 0)
+            self.assertEqual(result.held_primary_ipc_count, 6)
 
 
 if __name__ == "__main__":

@@ -14,6 +14,37 @@ sys.path.insert(0, str(CODE_ROOT))
 
 
 class ResumeBindingTests(unittest.TestCase):
+    def test_global_runtime_code_binding_covers_loaded_modules_and_lock(self):
+        try:
+            from main import _parser, _runtime_code_binding
+        except (ImportError, AttributeError) as error:
+            self.fail(f"global runtime code binding is missing: {error}")
+
+        names = {Path(row["path"]).name for row in _runtime_code_binding()}
+        self.assertTrue(
+            {
+                "main.py",
+                "bindings.py",
+                "global_tables.py",
+                "rar_source.py",
+                "source.py",
+                "pyproject.toml",
+                "uv.lock",
+            }.issubset(names)
+        )
+        args = _parser().parse_args(
+            [
+                "global",
+                "--source-archive",
+                "/tmp/source.rar",
+                "--runtime-root",
+                "/tmp/runtime",
+                "--global-name",
+                "global-bound-v1",
+            ]
+        )
+        self.assertEqual(args.global_name, "global-bound-v1")
+
     def test_changed_upstream_digest_is_rejected(self):
         try:
             from cn_single_pair.bindings import require_input_digest
@@ -24,6 +55,13 @@ class ResumeBindingTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "input binding drift"):
             require_input_digest(summary, "b" * 64)
+
+    def test_screen_rejects_global_name_path_traversal_before_file_reads(self):
+        from main import _screen
+
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaisesRegex(ValueError, "global name"):
+                _screen(Path(temporary), resume=False, global_name="../outside")
 
     def test_screen_resume_accepts_json_serialized_date_thresholds(self):
         from main import SCREENING_SPEC, _file_descriptor, _screen

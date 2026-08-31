@@ -7,8 +7,11 @@ from datetime import date
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from uuid import uuid4
+
+import pyarrow.parquet as pq
 
 
 CODE_ROOT = Path(__file__).resolve().parent
@@ -37,6 +40,16 @@ from cn_single_pair.screen import OUTPUT_FILES, run_single_pair_screen  # noqa: 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 SCREENING_SPEC = PROJECT_ROOT / (
     "04-experiment/variants/cn-community-single-pair-v0.1/screening-spec.json"
+)
+
+GLOBAL_OUTPUT_NAMES = (
+    "canonical-grants.parquet",
+    "global-audit-metrics.parquet",
+    "identity-conflicts.parquet",
+    "patent-clock.parquet",
+    "patent-ipc.parquet",
+    "patent-primary-ipc.parquet",
+    "primary-ipc-conflicts.parquet",
 )
 
 
@@ -126,16 +139,161 @@ def _normalize(archive: Path, runtime: Path, tool: Path, workers: int, resume: b
 def _file_descriptor(
     path: Path, *, published_path: Path | None = None
 ) -> dict[str, object]:
+    recorded_path = Path(published_path or path).resolve()
     return {
-        "path": str(published_path or path),
+        "path": str(recorded_path),
         "bytes": path.stat().st_size,
         "sha256": sha256_file(path),
     }
 
 
-def _global(runtime: Path, resume: bool):
-    final_root = runtime / "global"
+def _global_artifact_descriptor(
+    path: Path, *, published_path: Path | None = None
+) -> dict[str, object]:
+    recorded_path = Path(published_path or path).resolve()
+    parquet = pq.ParquetFile(path)
+    return {
+        "path": str(recorded_path),
+        "bytes": path.stat().st_size,
+        "sha256": sha256_file(path),
+        "rows": parquet.metadata.num_rows,
+        "schema": str(parquet.schema_arrow),
+    }
+
+
+def _global_receipt_payload(
+    *,
+    summary_path: Path,
+    input_digest: str,
+    artifact_descriptors: list[dict[str, object]],
+    global_name: str,
+    published_summary_path: Path | None = None,
+) -> dict[str, object]:
+    return {
+        "schema_version": "cn-community-single-pair-v0.1/global-receipt-1",
+        "global_name": global_name,
+        "input_digest": input_digest,
+        "global_summary": _file_descriptor(
+            summary_path, published_path=published_summary_path
+        ),
+        "artifacts_digest": canonical_digest(artifact_descriptors),
+    }
+
+
+def _recompute_global_result(final_root: Path) -> GlobalBuildResult:
+    audit_path = (final_root / "global-audit-metrics.parquet").resolve(strict=True)
+    rows = pq.read_table(audit_path).to_pylist()
+    if len(rows) != 1:
+        raise ValueError("global audit metrics row count drift")
+    result = GlobalBuildResult(**rows[0])
+    expected_rows = {
+        "canonical-grants.parquet": result.canonical_grant_count,
+        "identity-conflicts.parquet": result.held_identity_group_count,
+        "patent-clock.parquet": result.canonical_grant_count,
+        "patent-ipc.parquet": result.patent_ipc_count,
+        "patent-primary-ipc.parquet": result.primary_ipc_count,
+        "primary-ipc-conflicts.parquet": result.held_primary_ipc_count,
+        "global-audit-metrics.parquet": 1,
+    }
+    for name, expected in expected_rows.items():
+        actual = pq.ParquetFile(final_root / name).metadata.num_rows
+        if actual != expected:
+            raise ValueError(f"global artifact row count drift: {name}")
+    return result
+
+
+def _validate_global_resume(
+    *,
+    final_root: Path,
+    receipt_path: Path,
+    expected_names: set[str],
+    input_binding: dict[str, object],
+    input_digest: str,
+    global_name: str,
+) -> GlobalBuildResult:
+    if not receipt_path.is_file():
+        raise ValueError("global result receipt is missing")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if (
+        receipt.get("schema_version")
+        != "cn-community-single-pair-v0.1/global-receipt-1"
+        or receipt.get("global_name") != global_name
+        or receipt.get("input_digest") != input_digest
+    ):
+        raise ValueError("global result receipt drift")
     summary_path = final_root / "global-build-summary.json"
+    if receipt.get("global_summary") != _file_descriptor(
+        summary_path.resolve(strict=True)
+    ):
+        raise ValueError("global summary anchor drift")
+    payload = json.loads(summary_path.read_text(encoding="utf-8"))
+    if payload.get("schema_version") != (
+        "cn-community-single-pair-v0.1/global-summary-4"
+    ):
+        raise ValueError("global resume summary schema drift")
+    if (
+        payload.get("global_name") != global_name
+        or payload.get("input_binding") != input_binding
+        or payload.get("input_digest") != input_digest
+    ):
+        raise ValueError("global resume summary binding drift")
+    artifacts = payload.get("artifacts")
+    if not isinstance(artifacts, list) or len(artifacts) != len(expected_names):
+        raise ValueError("global resume artifact set drift")
+    by_name: dict[str, dict[str, object]] = {}
+    for descriptor in artifacts:
+        if not isinstance(descriptor, dict) or "path" not in descriptor:
+            raise ValueError("global resume artifact descriptor drift")
+        name = Path(str(descriptor["path"])).name
+        if name in by_name:
+            raise ValueError("global resume artifact descriptor duplicate")
+        by_name[name] = descriptor
+    if set(by_name) != expected_names:
+        raise ValueError("global resume artifact set drift")
+    for name in sorted(expected_names):
+        expected_path = (final_root / name).resolve()
+        descriptor = by_name[name]
+        if Path(str(descriptor["path"])).resolve() != expected_path:
+            raise ValueError("global resume artifact path drift")
+        if descriptor != _global_artifact_descriptor(
+            expected_path.resolve(strict=True)
+        ):
+            raise ValueError("global resume artifact metadata drift")
+    if receipt.get("artifacts_digest") != canonical_digest(artifacts):
+        raise ValueError("global artifact receipt drift")
+    recomputed = _recompute_global_result(final_root)
+    recorded = GlobalBuildResult(
+        **{
+            key: payload[key]
+            for key in GlobalBuildResult.__dataclass_fields__
+        }
+    )
+    if recorded != recomputed:
+        raise ValueError("global summary count drift")
+    return recomputed
+
+
+def _runtime_code_binding() -> list[dict[str, object]]:
+    paths = [
+        Path(__file__),
+        *sorted((CODE_ROOT / "cn_single_pair").glob("*.py")),
+        PROJECT_ROOT / "pyproject.toml",
+        PROJECT_ROOT / "uv.lock",
+    ]
+    return [_file_descriptor(path.resolve(strict=True)) for path in paths]
+
+
+def _safe_directory_name(value: str, label: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value):
+        raise ValueError(f"{label} name must be one safe directory name")
+    return value
+
+
+def _global(runtime: Path, resume: bool, global_name: str = "global"):
+    global_name = _safe_directory_name(global_name, "global")
+    final_root = runtime / global_name
+    summary_path = final_root / "global-build-summary.json"
+    receipt_path = runtime / f"{global_name}.receipt.json"
     paths = tuple(
         runtime / "normalized" / f"year={year}" / "observations.parquet"
         for year in range(1985, 2026)
@@ -146,61 +304,60 @@ def _global(runtime: Path, resume: bool):
             runtime / "normalization-summary.json"
         ),
         "screening_spec": _file_descriptor(SCREENING_SPEC),
+        "code": _runtime_code_binding(),
+        "global_name": global_name,
         "normalized_inputs": [_file_descriptor(path) for path in paths],
     }
     input_digest = canonical_digest(input_binding)
-    expected_names = {
-        "canonical-grants.parquet",
-        "identity-conflicts.parquet",
-        "patent-clock.parquet",
-        "patent-ipc.parquet",
-    }
+    expected_names = set(GLOBAL_OUTPUT_NAMES)
     if summary_path.exists():
         if not resume:
             raise FileExistsError(summary_path)
-        payload = json.loads(summary_path.read_text(encoding="utf-8"))
-        if payload.get("schema_version") != "cn-community-single-pair-v0.1/global-summary-1":
-            raise ValueError("global resume summary schema drift")
-        require_input_digest(payload, input_digest)
-        artifacts = payload.get("artifacts")
-        if not isinstance(artifacts, list) or {
-            Path(row["path"]).name for row in artifacts
-        } != expected_names:
-            raise ValueError("global resume artifact set drift")
-        for descriptor in artifacts:
-            path = Path(descriptor["path"])
-            if not path.is_file() or sha256_file(path) != descriptor["sha256"]:
-                raise ValueError("global resume artifact drift")
-        return GlobalBuildResult(
-            **{
-                key: value
-                for key, value in payload.items()
-                if key
-                not in {"schema_version", "input_digest", "input_binding", "artifacts"}
-            }
+        return _validate_global_resume(
+            final_root=final_root,
+            receipt_path=receipt_path,
+            expected_names=expected_names,
+            input_binding=input_binding,
+            input_digest=input_digest,
+            global_name=global_name,
         )
-    if final_root.exists():
-        raise FileExistsError("global directory exists without a bound summary")
+    if final_root.exists() or receipt_path.exists():
+        raise FileExistsError("global directory or receipt exists without a bound summary")
     staging = runtime / f".global-staging-{uuid4().hex}"
     result = build_global_tables(observation_paths=paths, output_root=staging)
     payload = {
-        "schema_version": "cn-community-single-pair-v0.1/global-summary-1",
+        "schema_version": "cn-community-single-pair-v0.1/global-summary-4",
         **asdict(result),
+        "global_name": global_name,
         "input_digest": input_digest,
         "input_binding": input_binding,
         "artifacts": [
-            _file_descriptor(
+            _global_artifact_descriptor(
                 staging / name, published_path=final_root / name
             )
             for name in sorted(expected_names)
         ],
     }
-    _json_no_replace(staging / "global-build-summary.json", payload)
+    staged_summary = staging / "global-build-summary.json"
+    _json_no_replace(staged_summary, payload)
+    receipt_staging = runtime / f".{global_name}.receipt-{uuid4().hex}.json"
+    _json_no_replace(
+        receipt_staging,
+        _global_receipt_payload(
+            summary_path=staged_summary,
+            published_summary_path=summary_path,
+            input_digest=input_digest,
+            artifact_descriptors=payload["artifacts"],
+            global_name=global_name,
+        ),
+    )
     os.rename(staging, final_root)
+    os.rename(receipt_staging, receipt_path)
     return result
 
 
-def _screen(runtime: Path, resume: bool):
+def _screen(runtime: Path, resume: bool, global_name: str = "global"):
+    global_name = _safe_directory_name(global_name, "global")
     thresholds = ScreeningThresholds(
         origin_start=date(2020, 1, 1),
         min_component_prior_years=3,
@@ -216,12 +373,14 @@ def _screen(runtime: Path, resume: bool):
     summary_path = runtime / "results" / "run-summary.json"
     input_binding = {
         "global_summary": _file_descriptor(
-            runtime / "global" / "global-build-summary.json"
+            runtime / global_name / "global-build-summary.json"
         ),
         "patent_clock": _file_descriptor(
-            runtime / "global" / "patent-clock.parquet"
+            runtime / global_name / "patent-clock.parquet"
         ),
-        "patent_ipc": _file_descriptor(runtime / "global" / "patent-ipc.parquet"),
+        "patent_ipc": _file_descriptor(
+            runtime / global_name / "patent-ipc.parquet"
+        ),
         "screening_spec": _file_descriptor(SCREENING_SPEC),
         "thresholds": threshold_payload,
     }
@@ -262,8 +421,8 @@ def _screen(runtime: Path, resume: bool):
         raise FileExistsError("results directory exists without a bound summary")
     staging = runtime / f".screen-staging-{uuid4().hex}"
     result = run_single_pair_screen(
-        patent_clock_path=runtime / "global" / "patent-clock.parquet",
-        patent_ipc_path=runtime / "global" / "patent-ipc.parquet",
+        patent_clock_path=runtime / global_name / "patent-clock.parquet",
+        patent_ipc_path=runtime / global_name / "patent-ipc.parquet",
         output_root=staging,
         thresholds=thresholds,
     )
@@ -292,6 +451,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--runtime-root", type=Path, required=True)
     parser.add_argument("--archive-tool", type=Path, default=Path("/usr/bin/bsdtar"))
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--global-name", default="global")
     parser.add_argument("--resume", action="store_true")
     return parser
 
@@ -311,11 +471,11 @@ def main() -> int:
             print(json.dumps(payload, ensure_ascii=False, indent=2))
             return 0
     if args.stage in {"global", "all"}:
-        payload = asdict(_global(runtime, args.resume))
+        payload = asdict(_global(runtime, args.resume, args.global_name))
         if args.stage == "global":
             print(json.dumps(payload, ensure_ascii=False, indent=2))
             return 0
-    payload = asdict(_screen(runtime, args.resume))
+    payload = asdict(_screen(runtime, args.resume, args.global_name))
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 

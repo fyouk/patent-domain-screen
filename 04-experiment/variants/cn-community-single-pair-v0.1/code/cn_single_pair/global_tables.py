@@ -16,6 +16,8 @@ class GlobalBuildResult:
     held_identity_group_count: int
     patent_ipc_count: int
     held_ipc_token_count: int
+    primary_ipc_count: int
+    held_primary_ipc_count: int
     invalid_citation_observation_count: int
 
 
@@ -56,6 +58,9 @@ def build_global_tables(
         "grants": output_root / "canonical-grants.parquet",
         "clock": output_root / "patent-clock.parquet",
         "ipc": output_root / "patent-ipc.parquet",
+        "primary_ipc": output_root / "patent-primary-ipc.parquet",
+        "primary_conflicts": output_root / "primary-ipc-conflicts.parquet",
+        "audit": output_root / "global-audit-metrics.parquet",
         "conflicts": output_root / "identity-conflicts.parquet",
     }
     existing = [path for path in outputs.values() if path.exists()]
@@ -230,9 +235,109 @@ def build_global_tables(
                 NULL::BOOLEAN AS has_additional
             FROM ipc_tokens
             WHERE is_valid;
+
+            CREATE TABLE primary_ipc_tokens AS
+            WITH selected AS (
+                SELECT o.*
+                FROM potential_grant_observations o
+                INNER JOIN canonical_grants g USING (patent_id)
+                WHERE o.stage_priority = g.best_stage_priority
+                  AND o.primary_ipc_symbol IS NOT NULL
+                  AND trim(o.primary_ipc_symbol) <> ''
+            ), exploded AS (
+                SELECT patent_id,
+                       upper(regexp_replace(trim(token), '\\s+', '', 'g'))
+                           AS token
+                FROM selected,
+                unnest(str_split(
+                    replace(primary_ipc_symbol, '；', ';'), ';'
+                )) AS item(token)
+            ), parsed AS (
+                SELECT
+                    patent_id,
+                    token,
+                    regexp_full_match(
+                        token, '^[A-H][0-9]{{2}}[A-Z][0-9]+/[0-9]+$'
+                    ) AS syntax_valid,
+                    try_cast(regexp_extract(
+                        token, '^[A-H]([0-9]{{2}})', 1
+                    ) AS INTEGER) AS ipc_class_number,
+                    try_cast(regexp_extract(
+                        token, '^[A-H][0-9]{{2}}[A-Z]([0-9]+)/', 1
+                    ) AS BIGINT) AS main_group_number
+                FROM exploded
+                WHERE token <> ''
+            )
+            SELECT
+                patent_id,
+                token,
+                syntax_valid
+                    AND ipc_class_number BETWEEN 1 AND 99
+                    AND main_group_number BETWEEN 1 AND 9999
+                    AS is_valid,
+                CASE
+                    WHEN syntax_valid
+                        AND ipc_class_number BETWEEN 1 AND 99
+                        AND main_group_number BETWEEN 1 AND 9999
+                    THEN regexp_extract(token, '^([A-H])', 1)
+                        || lpad(cast(ipc_class_number AS VARCHAR), 2, '0')
+                        || regexp_extract(
+                            token, '^[A-H][0-9]{{2}}([A-Z])', 1
+                        )
+                        || cast(main_group_number AS VARCHAR)
+                    ELSE NULL
+                END AS primary_ipc_main_group
+            FROM parsed;
+
+            CREATE TABLE primary_ipc_summary AS
+            SELECT
+                g.patent_id,
+                count(t.token)::BIGINT AS source_token_count,
+                count(DISTINCT t.primary_ipc_main_group)
+                    FILTER (WHERE t.is_valid)::BIGINT
+                    AS valid_main_group_cardinality,
+                count(*) FILTER (
+                    WHERE t.token IS NOT NULL AND NOT t.is_valid
+                )::BIGINT AS invalid_token_count,
+                min(t.primary_ipc_main_group)
+                    FILTER (WHERE t.is_valid) AS primary_ipc_main_group,
+                CASE
+                    WHEN count(t.token) = 0 THEN 'MISSING'
+                    WHEN count(*) FILTER (
+                        WHERE t.token IS NOT NULL AND NOT t.is_valid
+                    ) > 0 THEN 'INVALID_TOKEN'
+                    WHEN count(DISTINCT t.primary_ipc_main_group)
+                        FILTER (WHERE t.is_valid) > 1 THEN 'MULTIPLE_VALID'
+                    ELSE 'PASS'
+                END AS primary_ipc_status
+            FROM canonical_grants g
+            LEFT JOIN primary_ipc_tokens t USING (patent_id)
+            GROUP BY g.patent_id;
+
+            CREATE TABLE patent_primary_ipc AS
+            SELECT patent_id, primary_ipc_main_group
+            FROM primary_ipc_summary
+            WHERE valid_main_group_cardinality = 1
+              AND invalid_token_count = 0;
             """
         )
         _copy_no_replace(connection, "SELECT * FROM patent_ipc", outputs["ipc"])
+        _copy_no_replace(
+            connection,
+            "SELECT * FROM patent_primary_ipc",
+            outputs["primary_ipc"],
+        )
+        _copy_no_replace(
+            connection,
+            """
+            SELECT * FROM primary_ipc_summary
+            WHERE NOT (
+                valid_main_group_cardinality = 1
+                AND invalid_token_count = 0
+            )
+            """,
+            outputs["primary_conflicts"],
+        )
 
         source_count = connection.execute(
             "SELECT count(*) FROM source_observations"
@@ -253,6 +358,18 @@ def build_global_tables(
         held_ipc = connection.execute(
             "SELECT count(*) FROM ipc_tokens WHERE NOT is_valid"
         ).fetchone()[0]
+        primary_ipc_count = connection.execute(
+            "SELECT count(*) FROM patent_primary_ipc"
+        ).fetchone()[0]
+        held_primary_ipc_count = connection.execute(
+            """
+            SELECT count(*) FROM primary_ipc_summary
+            WHERE NOT (
+                valid_main_group_cardinality = 1
+                AND invalid_token_count = 0
+            )
+            """
+        ).fetchone()[0]
         invalid_citations = connection.execute(
             """
             SELECT count(*) FROM normalized_observations
@@ -270,10 +387,35 @@ def build_global_tables(
             FROM patent_ipc
             """
         ).fetchone()[0]
-        if duplicate_grants or duplicate_ipc:
+        duplicate_primary_ipc = connection.execute(
+            """
+            SELECT count(*) - count(DISTINCT patent_id)
+            FROM patent_primary_ipc
+            """
+        ).fetchone()[0]
+        if duplicate_grants or duplicate_ipc or duplicate_primary_ipc:
             raise RuntimeError("global unique-key validation failed")
         if grouped_source_rows != potential_count:
             raise RuntimeError("potential grant observation conservation failed")
+        _copy_no_replace(
+            connection,
+            f"""
+            SELECT
+                {int(source_count)}::BIGINT AS source_observation_count,
+                {int(potential_count)}::BIGINT
+                    AS potential_grant_observation_count,
+                {int(canonical_count)}::BIGINT AS canonical_grant_count,
+                {int(conflict_count)}::BIGINT AS held_identity_group_count,
+                {int(ipc_count)}::BIGINT AS patent_ipc_count,
+                {int(held_ipc)}::BIGINT AS held_ipc_token_count,
+                {int(primary_ipc_count)}::BIGINT AS primary_ipc_count,
+                {int(held_primary_ipc_count)}::BIGINT
+                    AS held_primary_ipc_count,
+                {int(invalid_citations)}::BIGINT
+                    AS invalid_citation_observation_count
+            """,
+            outputs["audit"],
+        )
     finally:
         connection.close()
 
@@ -284,5 +426,7 @@ def build_global_tables(
         held_identity_group_count=int(conflict_count),
         patent_ipc_count=int(ipc_count),
         held_ipc_token_count=int(held_ipc),
+        primary_ipc_count=int(primary_ipc_count),
+        held_primary_ipc_count=int(held_primary_ipc_count),
         invalid_citation_observation_count=int(invalid_citations),
     )

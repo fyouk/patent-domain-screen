@@ -22,6 +22,7 @@ The CNIPA acquisition and migration material is retained only as public method/s
 - `04-experiment/variants/cnipa-portable-v0.1/`: portable source-only refactor of the external CNIPA visible-sequence pilot scripts.
 - `04-experiment/variants/cnipa-preprocess-portable-v0.1/`: read-only source, archive, and multipart safety contracts extracted from the A-package preprocess boundary.
 - `04-experiment/variants/cnipa-normalization-portable-v0.1/`: contract-only A/B membership, capacity, and terminal-audit layer extracted from the v0.9 normalization boundary.
+- `04-experiment/variants/cn-ipc-main-group-target-pools-v0.1/`: approved D1 screen using one primary IPC main group, WIPO code-vintage evidence, application-level recency, and external-runtime result binding.
 - `05-writing/`: selected research reports with local machine paths removed.
 - `config/`: frozen screening configuration examples.
 
@@ -41,6 +42,8 @@ The CNIPA portable variant can be tested without real data using its synthetic P
 The CNIPA preprocess portable variant is also tested entirely with synthetic ZIP fixtures. Its CLI only inspects source archives and companion layouts; it does not download, normalize, or publish real CNIPA data.
 
 The CNIPA normalization portable variant covers source-bound membership, audit contracts, and a synthetic nested ZIP/XML adapter. It does not claim complete coverage of the real CNIPA XML schema or publish a production release.
+
+The IPC main-group target-pool variant reuses the community-RAR streaming layer but changes the analytical boundary from a pair to one primary main group. Its outputs are classification-defined pools for exploratory domain-adaptation tests, not COM domains or emerging-technology claims.
 
 ## Research boundaries
 
