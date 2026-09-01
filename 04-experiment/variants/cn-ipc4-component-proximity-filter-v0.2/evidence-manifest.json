@@ -1,0 +1,262 @@
+{
+  "schema_version": "cn-ipc4-component-proximity-filter-v0.2/evidence-1",
+  "question": "After observing that large IPC4 pairs such as G06F x G06Q share the same IPC class, what remains when the completed strict B pair ledger is filtered by an exact same-class exclusion, and what does that filter not establish?",
+  "sources": [
+    {
+      "id": "S_FILTER_SUMMARY",
+      "type": "primary_run",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/run-summary.json#sha256=770e7a324ed563e6f456222dab2b55ff38d12b4765c1687282357dfbfa8c20bb",
+      "supports": [
+        "C_FILTER_RESULT",
+        "C_CONCENTRATION",
+        "C_PAIR_CONSERVATION",
+        "C_EARLY_EFFECT",
+        "C_STRICT_EFFECT",
+        "C_SAMPLE_CONSERVATION",
+        "C_REVALIDATION_CONTRACT"
+      ]
+    },
+    {
+      "id": "S_FILTER_LEDGER",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/pair-proximity-ledger.parquet#sha256=588f8c34f9dd974643314f9fddc15737fe45ade66d60dd6b615bfe81719575eb",
+      "supports": [
+        "C_G06F_G06Q",
+        "C_PAIR_CONSERVATION",
+        "C_PARENT_UNCHANGED",
+        "C_CITATION_BOUNDARY"
+      ]
+    },
+    {
+      "id": "S_EXCLUDED_PAIRS",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/same-class-excluded-pairs.parquet#sha256=6e9b7f0fc9b5182a767cb932d79e4984af0f891174f9fdd274820e526d639234",
+      "supports": [
+        "C_FILTER_RESULT",
+        "C_G06F_G06Q",
+        "C_CONCENTRATION",
+        "C_EARLY_EFFECT"
+      ]
+    },
+    {
+      "id": "S_RETAINED_PAIRS",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/retained-pairs.parquet#sha256=a8387db9b502cc5b29506bc01189b08558745629e5e393a198acd1ad72973fce",
+      "supports": [
+        "C_FILTER_RESULT",
+        "C_PAIR_CONSERVATION",
+        "C_RETAINED_BOUNDARY"
+      ]
+    },
+    {
+      "id": "S_RETAINED_EARLY",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/retained-early-references.parquet#sha256=4f6357c2d6b39ed7104acf62e80a83613f801be287d97c942598e573f682ffcb",
+      "supports": [
+        "C_EARLY_EFFECT",
+        "C_RETAINED_BOUNDARY"
+      ]
+    },
+    {
+      "id": "S_RETAINED_SAMPLE",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/retained-semantic-review-sample.parquet#sha256=c0e30be7a1b40fd34d193ca0374bb1844bee465962bd78330739b01e581f0c29",
+      "supports": [
+        "C_SAMPLE_CONSERVATION",
+        "C_HUMAN_REVIEW_STATUS",
+        "C_RETAINED_BOUNDARY"
+      ]
+    },
+    {
+      "id": "S_EXCLUDED_SAMPLE",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/excluded-semantic-review-sample.parquet#sha256=13825c0ec87e49451a922dc19f3789ef202892756c07b2d53d37e0b5be8f318b",
+      "supports": [
+        "C_SAMPLE_CONSERVATION",
+        "C_HUMAN_REVIEW_STATUS"
+      ]
+    },
+    {
+      "id": "S_FILTER_RECEIPT",
+      "type": "primary_receipt",
+      "locator": "external-runtime://ipc4-component-proximity-filter-v0.2/result-receipt.json#sha256=aebb302c5620057a80e32fc05b9e1f7d6625fdb70f633d8a86bc322255695eeb",
+      "supports": [
+        "C_REVALIDATION_CONTRACT"
+      ]
+    },
+    {
+      "id": "S_PARENT_SUMMARY",
+      "type": "bound_parent_run",
+      "locator": "external-runtime://ipc4-cooccurrence-trajectory-strict-v0.2/run-summary.json#sha256=7f7e993616a826a2b648440528f932e91dbad7021ec8086e5a57d0cdf6625fd4",
+      "supports": [
+        "C_PARENT_UNCHANGED",
+        "C_PAIR_CONSERVATION",
+        "C_RETAINED_BOUNDARY"
+      ]
+    },
+    {
+      "id": "S_PARENT_LEDGER",
+      "type": "bound_parent_data",
+      "locator": "external-runtime://ipc4-cooccurrence-trajectory-strict-v0.2/pair-gate-ledger.parquet#sha256=6a7e08657125baf3febcdc98b270a824f8f8bcdd041554a185c7ee53efcb02f2",
+      "supports": [
+        "C_PARENT_UNCHANGED",
+        "C_PAIR_CONSERVATION"
+      ]
+    },
+    {
+      "id": "S_PARENT_SAMPLE",
+      "type": "bound_parent_data",
+      "locator": "external-runtime://ipc4-cooccurrence-trajectory-strict-v0.2/semantic-review-sample.parquet#sha256=2450239919f8df07a646029aec35dd972a33fcd592ca749aea56f67d89ebb329",
+      "supports": [
+        "C_SAMPLE_CONSERVATION"
+      ]
+    },
+    {
+      "id": "S_FILTER_POLICY",
+      "type": "frozen_method",
+      "locator": "repo://04-experiment/variants/cn-ipc4-component-proximity-filter-v0.2/filtering-spec.json#sha256=407f697f54ba68f9dadb2282be65892a5ae6fb295aa8dc08f42fb4d84b470681",
+      "supports": [
+        "C_RULE_IDENTITY",
+        "C_CITATION_BOUNDARY",
+        "C_RETAINED_BOUNDARY",
+        "C_REVALIDATION_CONTRACT"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C_RULE_IDENTITY",
+      "text": "The post-B sensitivity rule parses complete IPC subclass symbols, excludes only pairs whose two subclasses share the exact IPC section and two-digit class, retains same-section different-class and cross-section pairs as separate review populations, and does not use numeric or alphabetic distance thresholds.",
+      "source_ids": [
+        "S_FILTER_POLICY"
+      ]
+    },
+    {
+      "id": "C_FILTER_RESULT",
+      "text": "From 70,908 parent pairs, 1,981 same-class pairs are excluded, no invalid structured pair is held, and 68,927 pairs are retained: 13,686 same-section different-class pairs and 55,241 cross-section pairs.",
+      "source_ids": [
+        "S_FILTER_SUMMARY",
+        "S_EXCLUDED_PAIRS",
+        "S_RETAINED_PAIRS"
+      ]
+    },
+    {
+      "id": "C_CONCENTRATION",
+      "text": "The 1,981 excluded pairs are 2.79 percent of pair keys but contain 2,009,740 of 5,649,902 overlapping application member positions, or 35.57 percent, showing that same-class combinations are highly concentrated in large pairs.",
+      "source_ids": [
+        "S_FILTER_SUMMARY",
+        "S_EXCLUDED_PAIRS"
+      ]
+    },
+    {
+      "id": "C_G06F_G06Q",
+      "text": "G06F x G06Q is excluded because both complete subclass symbols parse to IPC class G06; the row retains its parent EARLY_LARGE_TRAJECTORY_REFERENCE status and 87,452 application member positions.",
+      "source_ids": [
+        "S_FILTER_LEDGER",
+        "S_EXCLUDED_PAIRS"
+      ]
+    },
+    {
+      "id": "C_PAIR_CONSERVATION",
+      "text": "The complete 70,908-row proximity ledger preserves every parent pair-ledger column and partitions all, early-reference, and strict-origin populations into same-class exclusion, invalid hold, same-section retention, and cross-section retention with exact row and member-position conservation.",
+      "source_ids": [
+        "S_FILTER_SUMMARY",
+        "S_FILTER_LEDGER",
+        "S_RETAINED_PAIRS",
+        "S_PARENT_SUMMARY",
+        "S_PARENT_LEDGER"
+      ]
+    },
+    {
+      "id": "C_EARLY_EFFECT",
+      "text": "The filter excludes 286 of 1,695 early large trajectory references and 786,796 of their 1,881,488 application member positions; eleven of the twelve largest parent early references are same-class exclusions.",
+      "source_ids": [
+        "S_FILTER_SUMMARY",
+        "S_RETAINED_EARLY",
+        "S_EXCLUDED_PAIRS"
+      ]
+    },
+    {
+      "id": "C_STRICT_EFFECT",
+      "text": "Only 74 of 14,702 pairs in the inherited 2020-2024 strict-origin window are same-class exclusions, so the parent strict-origin scale failure is not explained by a large same-class population.",
+      "source_ids": [
+        "S_FILTER_SUMMARY"
+      ]
+    },
+    {
+      "id": "C_SAMPLE_CONSERVATION",
+      "text": "All 18,735 fixed parent semantic-review sample rows are preserved without resampling: 15,572 join to retained pairs and 3,163 join to same-class exclusions, with no invalid structured holds.",
+      "source_ids": [
+        "S_FILTER_SUMMARY",
+        "S_RETAINED_SAMPLE",
+        "S_EXCLUDED_SAMPLE",
+        "S_PARENT_SAMPLE"
+      ]
+    },
+    {
+      "id": "C_HUMAN_REVIEW_STATUS",
+      "text": "All 18,735 machine-readable sample rows currently have null human_review_label and human_review_rationale fields, so the artifacts are preserved deterministic review queues rather than evidence of a completed human semantic audit.",
+      "source_ids": [
+        "S_RETAINED_SAMPLE",
+        "S_EXCLUDED_SAMPLE"
+      ]
+    },
+    {
+      "id": "C_PARENT_UNCHANGED",
+      "text": "The proximity result consumes and annotates the completed strict B ledger without recalculating or changing parent origin, scale, recency, support, pair-status, or scientific reason-code fields.",
+      "source_ids": [
+        "S_PARENT_SUMMARY",
+        "S_PARENT_LEDGER",
+        "S_FILTER_LEDGER"
+      ]
+    },
+    {
+      "id": "C_RETAINED_BOUNDARY",
+      "text": "A retained pair has passed only the exact same-class exclusion; it remains subject to semantic audit and is not thereby a strict B candidate, natural domain, emerging domain, COM domain, or validated domain-adaptation target.",
+      "source_ids": [
+        "S_FILTER_POLICY",
+        "S_RETAINED_PAIRS",
+        "S_RETAINED_EARLY",
+        "S_RETAINED_SAMPLE",
+        "S_PARENT_SUMMARY"
+      ]
+    },
+    {
+      "id": "C_CITATION_BOUNDARY",
+      "text": "The filter reads no event-level forward-citation evidence and every output row is marked NOT_EVALUATED_BY_PROXIMITY_FILTER, so neither retained nor excluded populations can be claimed to have generally low citation from this result.",
+      "source_ids": [
+        "S_FILTER_POLICY",
+        "S_FILTER_LEDGER"
+      ]
+    },
+    {
+      "id": "C_REVALIDATION_CONTRACT",
+      "text": "The bound policy and receipt support complete current-state revalidation of the parent, code and lock, all nine output descriptors, row and member-position conservation, summary, and hard-linked receipts through the resume path; the receipt is a content anchor and does not record a historical resume event or execution timestamp.",
+      "source_ids": [
+        "S_FILTER_SUMMARY",
+        "S_FILTER_RECEIPT",
+        "S_FILTER_POLICY"
+      ]
+    }
+  ],
+  "counterevidence": [
+    "The filter retains 97.21 percent of pair keys, so same-class exclusion alone does not produce a narrow domain candidate list.",
+    "Same-section different-class pairs can still be technically or semantically close and therefore remain explicitly flagged for semantic review.",
+    "Cross-section pairs can still be semantically incoherent or reflect broad administrative classification overlap.",
+    "The filter removes only 0.50 percent of pairs in the 2020-2024 strict-origin window, so it does not remedy the parent result's strict scale insufficiency.",
+    "The parent B strict A, B, and watchlist candidate populations remain empty; retained early references remain comparators rather than candidates."
+  ],
+  "saturation_note": "The complete ledger, all pair partitions, the early and strict-origin subpopulations, the unchanged parent sample split, and the largest-pair trace all support the same bounded finding: exact same-class filtering removes few pair keys but a large share of high-volume member positions, especially among mature early references. No further proximity threshold is selected from these results.",
+  "limitations": [
+    "This is a post-B sensitivity layer introduced after inspecting the parent B result, although its exact rule was frozen before inspecting this filter's output counts.",
+    "IPC hierarchy proximity is an administrative classification relation, not a continuous technological or semantic distance measure.",
+    "Passing the filter does not establish semantic coherence or sufficient component separation.",
+    "The final-snapshot parent remains subject to the 1985 left boundary, 2025.11 right censoring, and missing historical as-of IPC assignments.",
+    "Application member-position sums overlap across pairs and are not unique application, patent, invention, or family counts.",
+    "The machine-readable sample's human-review labels and rationales are all null, so retained pairs have not passed a completed human semantic audit.",
+    "The result receipt does not record resume invocation history or validation timestamps; it anchors content that the current resume path can revalidate.",
+    "The filter has no event-level citation edges, fixed mature citation exposure window, identifier-resolution audit, or family-deduplication rule.",
+    "No downstream domain-adaptation model, source-target relationship, negative-transfer, or held-out performance test was run."
+  ],
+  "decision": "Use the result as an auditable post-B structural sensitivity layer: exclude exact same-IPC-class pairs such as G06F x G06Q, keep same-section different-class and cross-section populations separate for semantic review, do not promote retained pairs into strict candidates, and build a separately preregistered mature citation-distribution gate before making any generally-low-citation claim."
+}

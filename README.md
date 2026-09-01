@@ -24,6 +24,7 @@ The CNIPA acquisition and migration material is retained only as public method/s
 - `04-experiment/variants/cnipa-normalization-portable-v0.1/`: contract-only A/B membership, capacity, and terminal-audit layer extracted from the v0.9 normalization boundary.
 - `04-experiment/variants/cn-ipc-main-group-target-pools-v0.1/`: approved D1 screen using one primary IPC main group, WIPO code-vintage evidence, application-level recency, and external-runtime result binding.
 - `04-experiment/variants/cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1/`: Pezzoni-inspired sensitivity using structured IPC subclass pairs, application-level reuse trajectories, capacity gates, deterministic semantic samples, and external-runtime receipts.
+- `04-experiment/variants/cn-ipc4-component-proximity-filter-v0.2/`: post-B sensitivity filter that excludes exact same-IPC-class subclass pairs, preserves both retained and excluded audit populations, and leaves citation qualification explicitly unevaluated.
 - `05-writing/`: selected research reports with local machine paths removed.
 - `config/`: frozen screening configuration examples.
 
@@ -47,6 +48,8 @@ The CNIPA normalization portable variant covers source-bound membership, audit c
 The IPC main-group target-pool variant reuses the community-RAR streaming layer but changes the analytical boundary from a pair to one primary main group. Its outputs are classification-defined pools for exploratory domain-adaptation tests, not COM domains or emerging-technology claims.
 
 The IPC4 co-occurrence trajectory sensitivity consumes the same code-bound external global tables without reopening the RAR. Its strict real-data result is intentionally reportable even when selected candidate tables are empty: it distinguishes recent-origin scale failures from large pre-2020 trajectory references and does not relabel the latter as target domains.
+
+The IPC4 component-proximity filter consumes only the completed IPC4 sensitivity ledger and fixed semantic sample. It excludes pairs whose two subclasses share an exact IPC class, keeps same-section/different-class and cross-section populations separate for review, and does not treat structural separation as citation, semantic-domain, or domain-adaptation evidence.
 
 ## Research boundaries
 

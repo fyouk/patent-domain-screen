@@ -7,7 +7,7 @@ This file records what the first public repository snapshot contains and omits.
 - Core screening, citation, IPC, provenance, validation, and streaming code.
 - Unit tests and small synthetic or schema-level fixtures.
 - Versioned source variants where the source can be read without local credentials or data archives.
-- The retained versioned implementations are `recency-v0.2`, `cnipa-portable-v0.1`, `cnipa-preprocess-portable-v0.1`, `cnipa-normalization-portable-v0.1`, `cn-ipc-main-group-target-pools-v0.1`, and `cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1`; the general core pipeline remains under `04-experiment/code/`.
+- The retained versioned implementations are `recency-v0.2`, `cnipa-portable-v0.1`, `cnipa-preprocess-portable-v0.1`, `cnipa-normalization-portable-v0.1`, `cn-ipc-main-group-target-pools-v0.1`, `cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1`, and `cn-ipc4-component-proximity-filter-v0.2`; the general core pipeline remains under `04-experiment/code/`.
 - Method contracts, screening specifications, and selected research reports after local-path redaction.
 - Dependency and configuration declarations.
 

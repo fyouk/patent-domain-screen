@@ -1,0 +1,526 @@
+{
+  "schema_version": "cn-ipc4-component-proximity-filter-v0.2/spec-1",
+  "approval": {
+    "configuration": "STRICT_PRE_RESULT_HIERARCHY_RULE",
+    "frozen_on": "2026-09-01",
+    "frozen_before_filter_result_count_inspection": true,
+    "rule_change_requires_new_variant_and_result_identity": true,
+    "parent_result_must_remain_unchanged": true
+  },
+  "objective": "FILTER_THE_BOUND_B_IPC4_PAIR_LEDGER_BY_EXACT_IPC_HIERARCHY_COMPONENT_PROXIMITY_WITHOUT_RECOMPUTING_SCIENTIFIC_GATES",
+  "research_role": {
+    "label": "IPC_HIERARCHY_BASED_COMPONENT_PROXIMITY_SENSITIVITY_FILTER",
+    "consumes_completed_b_result": true,
+    "rewrites_or_replaces_parent_b": false,
+    "technological_distance_measure": false,
+    "semantic_distance_measure": false,
+    "citation_gate": false,
+    "pezzoni_original_method_reproduction": false,
+    "com_method": false,
+    "emerging_technology_domain_identification": false,
+    "natural_technology_domain_identification": false,
+    "verified_domain_adaptation_benefit": false
+  },
+  "parent_binding": {
+    "source_result_name": "ipc4-cooccurrence-trajectory-strict-v0.2",
+    "source_result_root_rule": "<RUNTIME_ROOT>/<SOURCE_RESULT_NAME>",
+    "run_summary": {
+      "path_rule": "<SOURCE_RESULT_ROOT>/run-summary.json",
+      "expected_bytes": 23136,
+      "expected_sha256": "7f7e993616a826a2b648440528f932e91dbad7021ec8086e5a57d0cdf6625fd4",
+      "expected_schema_version": "cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1/run-summary-1",
+      "expected_result_name": "ipc4-cooccurrence-trajectory-strict-v0.2",
+      "expected_configuration_identity": "STRICT_PRE_DATA",
+      "expected_run_status": "NO_IPC4_TARGET_POOL_PASSES",
+      "expected_input_digest": "55c9ea3e38a3db4186e40d19ad0036ac84697474beacb849b32402af7735b353",
+      "expected_artifacts_digest": "9b7bf199357fd2f4c783c8f7574b114880d7491dbe6124ff19a0aa7111a404f2"
+    },
+    "internal_receipt": {
+      "path_rule": "<SOURCE_RESULT_ROOT>/result-receipt.json",
+      "expected_bytes": 621,
+      "expected_sha256": "2c822c75746e215585bab137106480ee206a109fc3adf963d361fb7ff5a04be9",
+      "expected_schema_version": "cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1/result-receipt-1",
+      "expected_result_name": "ipc4-cooccurrence-trajectory-strict-v0.2"
+    },
+    "sibling_receipt": {
+      "path_rule": "<RUNTIME_ROOT>/<SOURCE_RESULT_NAME>.receipt.json",
+      "expected_bytes": 621,
+      "expected_sha256": "2c822c75746e215585bab137106480ee206a109fc3adf963d361fb7ff5a04be9",
+      "must_be_same_device_and_inode_as_internal_receipt": true
+    },
+    "required_parent_artifact_count": 13,
+    "required_parent_artifact_names": [
+      "annual-trajectory.parquet",
+      "application-holds.parquet",
+      "application-members.parquet",
+      "capacity-preflight.parquet",
+      "early-large-trajectory-reference.parquet",
+      "ipc-parse-holds.parquet",
+      "pair-gate-ledger.parquet",
+      "pair-stats.parquet",
+      "pair-support-audit.parquet",
+      "selected-pairs-a.parquet",
+      "selected-pairs-b.parquet",
+      "selected-pairs-watchlist.parquet",
+      "semantic-review-sample.parquet"
+    ],
+    "artifact_set_rule": "EXACT_CLOSED_SET_NO_MISSING_OR_ADDITIONAL_DESCRIPTOR",
+    "artifact_validation": [
+      "NORMALIZED_PATH_MATCHES_DESCRIPTOR",
+      "PATH_IS_INSIDE_DECLARED_SOURCE_RESULT_ROOT",
+      "NO_SYMLINK_ESCAPE",
+      "BYTES_MATCH",
+      "SHA256_MATCH",
+      "PARQUET_FOOTER_ROWS_MATCH",
+      "EXACT_ARROW_SCHEMA_MATCH"
+    ],
+    "different_parent_or_nearby_result_fallback_allowed": false,
+    "any_parent_drift_action": "FAIL_CLOSED_BEFORE_READING_SCIENTIFIC_ROWS"
+  },
+  "scientific_row_inputs": {
+    "pair_gate_ledger": {
+      "path": "pair-gate-ledger.parquet",
+      "purpose": "COMPLETE_PARENT_PAIR_POPULATION_AND_INHERITED_SCIENTIFIC_FIELDS",
+      "expected_rows": 70908,
+      "expected_sha256": "6a7e08657125baf3febcdc98b270a824f8f8bcdd041554a185c7ee53efcb02f2",
+      "grain": "ONE_UNORDERED_STRUCTURED_IPC_SUBCLASS_PAIR",
+      "key": [
+        "code_a",
+        "code_b"
+      ],
+      "required_ordering": "code_a < code_b",
+      "required_fields": [
+        "code_a",
+        "code_b",
+        "origin_date",
+        "application_count",
+        "origin_application_count",
+        "follow_on_application_count",
+        "recent_application_count",
+        "code_a_first_observed_date",
+        "code_b_first_observed_date",
+        "code_a_prior_application_count",
+        "code_b_prior_application_count",
+        "same_grant_support_application_count",
+        "cross_grant_union_only_application_count",
+        "pair_status",
+        "scale_tier",
+        "component_history_status",
+        "member_recency_status",
+        "support_audit_status",
+        "recent_application_share",
+        "same_grant_support_share",
+        "reason_codes",
+        "support_reason_codes"
+      ],
+      "exact_arrow_schema_must_match_parent_descriptor": true
+    },
+    "semantic_review_sample": {
+      "path": "semantic-review-sample.parquet",
+      "purpose": "PRESERVE_AND_PARTITION_EXISTING_DETERMINISTIC_SEMANTIC_SAMPLE",
+      "expected_rows": 18735,
+      "expected_sha256": "2450239919f8df07a646029aec35dd972a33fcd592ca749aea56f67d89ebb329",
+      "grain": "ONE_PARENT_SELECTED_OR_REFERENCE_PAIR_STRATUM_SAMPLE_APPLICATION",
+      "required_fields": [
+        "code_a",
+        "code_b",
+        "pair_status",
+        "scale_tier",
+        "stratum",
+        "sample_stratum",
+        "sample_rank",
+        "sample_digest",
+        "application_id",
+        "filing_date",
+        "support_mode",
+        "retained_grant_count",
+        "representative_patent_id",
+        "representative_patent_date",
+        "representative_patent_title",
+        "stratum_population_count",
+        "requested_sample_count",
+        "stratum_shortage_count",
+        "human_review_label",
+        "human_review_rationale"
+      ],
+      "exact_arrow_schema_must_match_parent_descriptor": true,
+      "resampling_allowed": false,
+      "human_review_field_reinterpretation_allowed": false,
+      "orphan_pair_key_action": "FAIL_CLOSED"
+    },
+    "other_parent_parquet_scientific_row_read_allowed": false,
+    "raw_rar_read_allowed": false,
+    "global_normalized_parquet_read_allowed": false
+  },
+  "ipc_subclass_parser": {
+    "input_unit": "COMPLETE_STRUCTURED_IPC_SUBCLASS",
+    "parser_pattern": "^(?P<section>[A-H])(?P<class>0[1-9]|[1-9][0-9])(?P<subclass_letter>[A-Z])$",
+    "parsed_tuple": [
+      "section",
+      "class",
+      "subclass_letter"
+    ],
+    "class_identifier_expression": "section + two_digit_class",
+    "blind_string_truncation_allowed": false,
+    "numeric_class_distance_allowed": false,
+    "alphabetic_subclass_letter_distance_allowed": false,
+    "case_or_whitespace_normalization_allowed": false,
+    "main_group_or_subgroup_input_allowed": false,
+    "class_00_allowed": false,
+    "invalid_value_action": "HOLD_INVALID_STRUCTURED_IPC"
+  },
+  "pair_contract": {
+    "key": [
+      "code_a",
+      "code_b"
+    ],
+    "key_unique_required": true,
+    "lexicographic_order_required": "code_a < code_b",
+    "self_pair_allowed": false,
+    "null_key_allowed": false,
+    "unordered_self_duplicate_or_null_key_action": "FAIL_CLOSED_AS_PARENT_CONTRACT_VIOLATION",
+    "complete_parent_ledger_row_preservation_required": true,
+    "parent_pair_status_preserved": true,
+    "parent_scale_and_count_fields_preserved": true,
+    "parent_scientific_reason_codes_preserved": true,
+    "scientific_gate_recalculation_allowed": false
+  },
+  "classification_rules": [
+    {
+      "priority": 1,
+      "condition": "EITHER_CODE_FAILS_STRUCTURED_PARSE",
+      "proximity_relation": "INVALID_STRUCTURED_IPC_SUBCLASS",
+      "filter_disposition": "HOLD_INVALID_STRUCTURED_IPC",
+      "reason_code": "STRUCTURED_PARSE_FAILED",
+      "proximity_excluded": true,
+      "proximity_semantic_review_flag": false,
+      "downstream_semantic_audit_required": false
+    },
+    {
+      "priority": 2,
+      "condition": "CODE_A_SECTION_EQUALS_CODE_B_SECTION_AND_CODE_A_CLASS_EQUALS_CODE_B_CLASS",
+      "proximity_relation": "SAME_IPC_CLASS",
+      "filter_disposition": "EXCLUDED_SAME_IPC_CLASS",
+      "reason_code": "SAME_SECTION_AND_CLASS",
+      "proximity_excluded": true,
+      "proximity_semantic_review_flag": false,
+      "downstream_semantic_audit_required": true,
+      "audit_flag_note": "PRESERVED_IF_EXCLUDED_PAIR_IS_LATER_USED_AS_COMPARATOR_DOES_NOT_REVERSE_EXCLUSION"
+    },
+    {
+      "priority": 3,
+      "condition": "CODE_A_SECTION_EQUALS_CODE_B_SECTION_AND_CODE_A_CLASS_DIFFERS_FROM_CODE_B_CLASS",
+      "proximity_relation": "SAME_IPC_SECTION_DIFFERENT_CLASS",
+      "filter_disposition": "RETAINED_SEMANTIC_REVIEW_REQUIRED",
+      "reason_code": "SAME_SECTION_DIFFERENT_CLASS",
+      "proximity_excluded": false,
+      "proximity_semantic_review_flag": true,
+      "downstream_semantic_audit_required": true
+    },
+    {
+      "priority": 4,
+      "condition": "CODE_A_SECTION_DIFFERS_FROM_CODE_B_SECTION",
+      "proximity_relation": "CROSS_IPC_SECTION",
+      "filter_disposition": "RETAINED_CROSS_SECTION",
+      "reason_code": "DIFFERENT_SECTION",
+      "proximity_excluded": false,
+      "proximity_semantic_review_flag": false,
+      "downstream_semantic_audit_required": true
+    }
+  ],
+  "flag_invariants": {
+    "proximity_semantic_review_flag_true_only_for": "RETAINED_SEMANTIC_REVIEW_REQUIRED",
+    "all_retained_pairs_have_downstream_semantic_audit_required_true": true,
+    "retained_dispositions": [
+      "RETAINED_SEMANTIC_REVIEW_REQUIRED",
+      "RETAINED_CROSS_SECTION"
+    ],
+    "nonretained_dispositions": [
+      "EXCLUDED_SAME_IPC_CLASS",
+      "HOLD_INVALID_STRUCTURED_IPC"
+    ]
+  },
+  "frozen_examples": [
+    {
+      "code_a": "G06F",
+      "code_b": "G06Q",
+      "expected_relation": "SAME_IPC_CLASS",
+      "expected_disposition": "EXCLUDED_SAME_IPC_CLASS"
+    },
+    {
+      "code_a": "G06N",
+      "code_b": "G06V",
+      "expected_relation": "SAME_IPC_CLASS",
+      "expected_disposition": "EXCLUDED_SAME_IPC_CLASS"
+    },
+    {
+      "code_a": "B29C",
+      "code_b": "B29L",
+      "expected_relation": "SAME_IPC_CLASS",
+      "expected_disposition": "EXCLUDED_SAME_IPC_CLASS",
+      "note": "B29L_INDEXING_SCHEME_ROLE_IS_A_SEPARATE_FUTURE_AUDIT_NOT_FILTER_LOGIC"
+    },
+    {
+      "code_a": "G06Q",
+      "code_b": "G16H",
+      "expected_relation": "SAME_IPC_SECTION_DIFFERENT_CLASS",
+      "expected_disposition": "RETAINED_SEMANTIC_REVIEW_REQUIRED"
+    },
+    {
+      "code_a": "G06Q",
+      "code_b": "H02J",
+      "expected_relation": "CROSS_IPC_SECTION",
+      "expected_disposition": "RETAINED_CROSS_SECTION"
+    }
+  ],
+  "appended_pair_fields": [
+    "code_a_section",
+    "code_b_section",
+    "code_a_class",
+    "code_b_class",
+    "proximity_relation",
+    "filter_disposition",
+    "proximity_excluded",
+    "proximity_semantic_review_flag",
+    "downstream_semantic_audit_required",
+    "citation_qualification_status",
+    "proximity_reason_codes"
+  ],
+  "reason_code_namespace": {
+    "parent_reason_codes_column_preserved_as": "reason_codes",
+    "parent_support_reason_codes_column_preserved_as": "support_reason_codes",
+    "new_filter_reason_codes_column": "proximity_reason_codes",
+    "overwriting_parent_reason_codes_allowed": false
+  },
+  "citation_boundary": {
+    "output_field": "citation_qualification_status",
+    "constant_value_for_every_output_row": "NOT_EVALUATED_BY_PROXIMITY_FILTER",
+    "forward_citation_field_consumed": false,
+    "retained_set_low_citation_claim_allowed": false,
+    "required_separate_future_gate_components": [
+      "EVENT_LEVEL_CITATION_EDGES",
+      "FIXED_MATURE_EXPOSURE_WINDOW",
+      "COMPLETE_COVERAGE_STATE",
+      "IDENTIFIER_RESOLUTION",
+      "PREDECLARED_FAMILY_DEDUPLICATION_IF_USED"
+    ]
+  },
+  "inherited_scientific_fields": {
+    "copy_byte_for_value": [
+      "origin_date",
+      "application_count",
+      "origin_application_count",
+      "follow_on_application_count",
+      "recent_application_count",
+      "code_a_first_observed_date",
+      "code_b_first_observed_date",
+      "code_a_prior_application_count",
+      "code_b_prior_application_count",
+      "same_grant_support_application_count",
+      "cross_grant_union_only_application_count",
+      "pair_status",
+      "scale_tier",
+      "component_history_status",
+      "member_recency_status",
+      "support_audit_status",
+      "recent_application_share",
+      "same_grant_support_share",
+      "reason_codes",
+      "support_reason_codes"
+    ],
+    "origin_or_trajectory_recomputation_allowed": false,
+    "component_history_recomputation_allowed": false,
+    "recency_or_scale_gate_recomputation_allowed": false,
+    "support_mode_recomputation_allowed": false
+  },
+  "subpopulations": {
+    "early_reference": {
+      "definition": "UNCHANGED_PARENT_PAIR_STATUS_EQUALS_EARLY_LARGE_TRAJECTORY_REFERENCE"
+    },
+    "strict_origin": {
+      "definition": "UNCHANGED_PARENT_ORIGIN_DATE_BETWEEN_INHERITED_PARENT_ORIGIN_START_AND_END_INCLUSIVE",
+      "expected_parent_origin_start": "2020-01-01",
+      "expected_parent_origin_end": "2024-12-31",
+      "status_reclassification_allowed": false
+    }
+  },
+  "outputs": {
+    "parquet_artifact_count": 9,
+    "common_pair_output_contract": {
+      "parent_columns_preserved": true,
+      "appended_fields": "USE_appended_pair_fields",
+      "schema_valid_when_zero_rows": true
+    },
+    "pair_proximity_ledger": {
+      "path": "pair-proximity-ledger.parquet",
+      "grain": "ONE_ROW_FOR_EVERY_PARENT_PAIR_GATE_LEDGER_ROW",
+      "key": [
+        "code_a",
+        "code_b"
+      ],
+      "population": "ALL_PARENT_PAIRS",
+      "row_count_must_equal_parent_pair_ledger": true
+    },
+    "same_class_excluded_pairs": {
+      "path": "same-class-excluded-pairs.parquet",
+      "population": "filter_disposition = EXCLUDED_SAME_IPC_CLASS"
+    },
+    "same_section_review_pairs": {
+      "path": "same-section-review-pairs.parquet",
+      "population": "filter_disposition = RETAINED_SEMANTIC_REVIEW_REQUIRED"
+    },
+    "cross_section_retained_pairs": {
+      "path": "cross-section-retained-pairs.parquet",
+      "population": "filter_disposition = RETAINED_CROSS_SECTION"
+    },
+    "retained_pairs": {
+      "path": "retained-pairs.parquet",
+      "population": "UNION_ALL_SAME_SECTION_REVIEW_AND_CROSS_SECTION_RETAINED",
+      "duplicate_pair_key_allowed": false
+    },
+    "retained_early_references": {
+      "path": "retained-early-references.parquet",
+      "population": "RETAINED_AND_UNCHANGED_PARENT_PAIR_STATUS_EQUALS_EARLY_LARGE_TRAJECTORY_REFERENCE"
+    },
+    "retained_strict_origin_pairs": {
+      "path": "retained-strict-origin-pairs.parquet",
+      "population": "RETAINED_AND_UNCHANGED_PARENT_ORIGIN_DATE_IN_INHERITED_2020_2024_STRICT_WINDOW"
+    },
+    "retained_semantic_review_sample": {
+      "path": "retained-semantic-review-sample.parquet",
+      "grain": "ONE_UNCHANGED_PARENT_SAMPLE_ROW_JOINED_TO_A_RETAINED_PAIR",
+      "parent_sample_columns_preserved": true,
+      "proximity_annotation_appended": true,
+      "resampling_allowed": false,
+      "schema_valid_when_zero_rows": true
+    },
+    "excluded_semantic_review_sample": {
+      "path": "excluded-semantic-review-sample.parquet",
+      "grain": "ONE_UNCHANGED_PARENT_SAMPLE_ROW_JOINED_TO_A_NONRETAINED_PAIR",
+      "included_dispositions": [
+        "EXCLUDED_SAME_IPC_CLASS",
+        "HOLD_INVALID_STRUCTURED_IPC"
+      ],
+      "invalid_hold_must_remain_labelled_hold": true,
+      "parent_sample_columns_preserved": true,
+      "proximity_annotation_appended": true,
+      "resampling_allowed": false,
+      "schema_valid_when_zero_rows": true
+    },
+    "run_summary": {
+      "path": "run-summary.json",
+      "schema_version": "cn-ipc4-component-proximity-filter-v0.2/run-summary-1",
+      "required_artifact_descriptor_fields": [
+        "path",
+        "bytes",
+        "sha256",
+        "rows",
+        "schema"
+      ],
+      "required_input_binding_classes": [
+        "PARENT_RUN_SUMMARY",
+        "PARENT_INTERNAL_AND_SIBLING_RECEIPTS",
+        "ALL_13_PARENT_ARTIFACTS",
+        "TWO_CONSUMED_PARENT_ARTIFACTS",
+        "METHOD_README_AND_FILTERING_SPEC",
+        "VARIANT_RUNTIME_CODE",
+        "PYPROJECT_AND_UV_LOCK",
+        "FROZEN_CLASSIFICATION_RULES_AND_RESULT_IDENTITY"
+      ]
+    },
+    "result_receipt": {
+      "authoritative_internal_path": "<RESULT_ROOT>/result-receipt.json",
+      "sibling_path_rule": "<RUNTIME_ROOT>/<RESULT_NAME>.receipt.json",
+      "sibling_is_no_replace_hard_link": true,
+      "binds": [
+        "RUN_SUMMARY_PATH_BYTES_SHA256",
+        "INPUT_DIGEST",
+        "OUTPUT_ARTIFACT_DESCRIPTOR_DIGEST",
+        "RESULT_IDENTITY"
+      ]
+    }
+  },
+  "summary_metrics": {
+    "pair_populations": [
+      "ALL_PARENT_PAIRS",
+      "EARLY_LARGE_TRAJECTORY_REFERENCE",
+      "STRICT_ORIGIN_2020_2024"
+    ],
+    "required_partition_buckets": [
+      "BEFORE",
+      "EXCLUDED_SAME_IPC_CLASS",
+      "HELD_INVALID_STRUCTURED_IPC",
+      "RETAINED_ALL",
+      "RETAINED_SAME_SECTION_DIFFERENT_CLASS",
+      "RETAINED_CROSS_SECTION"
+    ],
+    "required_pair_population_metrics": [
+      "pair_count",
+      "application_member_position_sum",
+      "follow_on_application_member_position_sum",
+      "recent_application_member_position_sum"
+    ],
+    "semantic_sample_metrics": [
+      "source_sample_row_count",
+      "excluded_same_class_sample_row_count",
+      "invalid_held_sample_row_count",
+      "retained_sample_row_count",
+      "retained_same_section_review_sample_row_count",
+      "retained_cross_section_sample_row_count"
+    ],
+    "member_position_semantics": "SUMS_OVER_PAIRS_ARE_OVERLAPPING_PAIR_MEMBER_POSITIONS_NOT_UNIQUE_APPLICATIONS",
+    "unique_application_count_claim_allowed": false,
+    "citation_qualification_status": "NOT_EVALUATED_BY_PROXIMITY_FILTER"
+  },
+  "blocking_conservation_checks": [
+    "ALL_PARENT_PAIR_ROWS_EQUALS_EXCLUDED_SAME_CLASS_PLUS_INVALID_HELD_PLUS_RETAINED",
+    "RETAINED_PAIR_ROWS_EQUALS_RETAINED_SAME_SECTION_DIFFERENT_CLASS_PLUS_RETAINED_CROSS_SECTION",
+    "ALL_PARENT_SAMPLE_ROWS_EQUALS_NONRETAINED_SAMPLE_PLUS_RETAINED_SAMPLE",
+    "PAIR_PARTITION_APPLICATION_MEMBER_POSITION_SUMS_CONSERVE",
+    "PAIR_PARTITION_FOLLOW_ON_MEMBER_POSITION_SUMS_CONSERVE",
+    "PAIR_PARTITION_RECENT_MEMBER_POSITION_SUMS_CONSERVE",
+    "EVERY_OUTPUT_SUBSET_INHERITED_FIELD_MATCHES_COMPLETE_LEDGER",
+    "EVERY_SAMPLE_OUTPUT_PARENT_FIELD_MATCHES_PARENT_SAMPLE"
+  ],
+  "execution": {
+    "command": "main.py filter --runtime-root <RUNTIME_ROOT> --source-result-name ipc4-cooccurrence-trajectory-strict-v0.2 --result-name ipc4-component-proximity-filter-v0.2 [--resume]",
+    "result_name": "ipc4-component-proximity-filter-v0.2",
+    "real_output_inside_git_allowed": false,
+    "staging_directory": "UUID_OWNED_UNDER_DECLARED_EXTERNAL_RUNTIME",
+    "prepublication_full_input_revalidation_required": true,
+    "publication": "SINGLE_RESULT_DIRECTORY_RENAME_THEN_NO_REPLACE_SIBLING_RECEIPT_HARD_LINK",
+    "overwrite_existing_result_allowed": false,
+    "resume_means_completed_result_revalidation": true,
+    "resume_continues_interrupted_aggregation": false,
+    "resume_revalidates_parent_code_lock_outputs_counts_conservation_summary_and_receipts": true
+  },
+  "claim_boundaries": {
+    "may_report_hierarchy_filter_relation_and_disposition": true,
+    "may_report_inherited_parent_pair_status_scale_recency_and_support": true,
+    "may_report_before_excluded_held_and_retained_member_position_sums": true,
+    "may_report_preserved_semantic_sample_breakdown": true,
+    "retained_pair_is_semantically_distant": false,
+    "retained_pair_is_semantically_coherent": false,
+    "same_class_pair_is_always_semantically_redundant": false,
+    "retained_pair_is_low_citation": false,
+    "retained_pair_is_emerging_technology_domain": false,
+    "retained_pair_is_natural_technology_domain": false,
+    "retained_pair_is_com_domain": false,
+    "retained_set_has_verified_domain_adaptation_benefit": false,
+    "parent_scientific_gate_was_improved_or_rerun": false
+  },
+  "provenance": {
+    "normalized_absolute_runtime_paths_required_in_external_summary": true,
+    "absolute_local_runtime_paths_allowed_in_repository_documents": false,
+    "parent_summary_and_both_receipts_bound": true,
+    "all_parent_artifact_path_bytes_sha256_rows_schema_bound": true,
+    "all_output_path_bytes_sha256_rows_schema_bound": true,
+    "method_readme_spec_and_runtime_code_sha256_required": true,
+    "pyproject_and_uv_lock_sha256_required": true,
+    "input_digest_required": true,
+    "output_artifact_descriptor_digest_required": true,
+    "resume_receipt_required": true,
+    "handled_failure_cleans_only_owned_uuid_staging": true,
+    "any_binding_or_artifact_drift_action": "FAIL_CLOSED"
+  }
+}
