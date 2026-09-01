@@ -1,0 +1,549 @@
+{
+  "schema_version": "cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1/spec-1",
+  "approval": {
+    "configuration": "STRICT_PRE_DATA",
+    "frozen_on": "2026-09-01",
+    "frozen_before_real_b_result_inspection": true,
+    "threshold_override_requires_new_result_identity": true,
+    "strict_result_must_be_preserved": true
+  },
+  "objective": "SCREEN_APPLICATION_LEVEL_STRUCTURED_IPC_SUBCLASS_COOCCURRENCE_REUSE_TRAJECTORIES_AS_CANDIDATE_SETS_FOR_LATER_DA_TESTING",
+  "research_role": {
+    "label": "PEZZONI_INSPIRED_SENSITIVITY_VARIANT",
+    "pezzoni_original_method_reproduction": false,
+    "com_method": false,
+    "emerging_technology_domain_identification": false,
+    "natural_technology_domain_identification": false,
+    "verified_domain_adaptation_benefit": false
+  },
+  "source": {
+    "runtime_global_name": "global-bound-v2",
+    "scientific_row_inputs": [
+      "canonical-grants.parquet",
+      "patent-ipc.parquet"
+    ],
+    "provenance_metadata_only": [
+      "global-build-summary.json",
+      "../global-bound-v2.receipt.json"
+    ],
+    "upstream_code_bound_contract_required": true,
+    "required_global_summary_schema": "cn-community-single-pair-v0.1/global-summary-4",
+    "required_global_receipt_schema": "cn-community-single-pair-v0.1/global-receipt-1",
+    "raw_rar_read_allowed": false,
+    "rar_reextraction_allowed": false,
+    "incompatible_global_contract_action": "FAIL_CLOSED_AND_REBUILD_UPSTREAM_SEPARATELY",
+    "real_data_and_runtime_inside_git_allowed": false,
+    "resolved_runtime_inside_any_git_worktree_allowed": false,
+    "global_symlink_escape_from_declared_runtime_allowed": false
+  },
+  "required_input_columns": {
+    "canonical-grants.parquet": [
+      "patent_id",
+      "application_id",
+      "filing_date",
+      "patent_date",
+      "patent_title",
+      "wipo_kind"
+    ],
+    "patent-ipc.parquet": [
+      "patent_id",
+      "ipc_main_group",
+      "has_inventive",
+      "has_additional"
+    ]
+  },
+  "universe": {
+    "unit": "DISTINCT_APPLICATION_WITH_AT_LEAST_ONE_RETAINED_CANONICAL_CN_INVENTION_GRANT",
+        "retained_grant_kinds": [
+            "B",
+            "C"
+        ],
+        "retained_grant_kind_pattern": "^[BC][0-9]?$",
+        "numbered_kind_examples": [
+            "B1",
+            "B2",
+            "C1"
+        ],
+    "application_id_required": true,
+    "filing_date_clock": "UNIQUE_UNCONFLICTED_APPLICATION_FILING_DATE",
+    "filing_date_cardinality_per_application": 1,
+    "application_counted_once_per_pair": true,
+    "grant_count_increases_application_count": false,
+    "publication_partition_is_origin_clock": false,
+    "grant_date_is_origin_clock": false,
+    "family_folded": false
+  },
+  "ipc4_normalization": {
+    "input_unit": "CANONICAL_STRUCTURED_IPC_MAIN_GROUP",
+    "parser_pattern": "^(?P<section>[A-H])(?P<class>0[1-9]|[1-9][0-9])(?P<subclass_letter>[A-Z])(?P<main_group>[1-9][0-9]{0,3})$",
+    "parsed_tuple": [
+      "section",
+      "class",
+      "subclass_letter",
+      "main_group"
+    ],
+    "output_subclass_expression": "section + zero_padded_two_digit_class + subclass_letter",
+    "example": {
+      "input_main_group": "G06N20",
+      "parsed_tuple": [
+        "G",
+        "06",
+        "N",
+        20
+      ],
+      "output_subclass": "G06N"
+    },
+    "blind_string_truncation_allowed": false,
+    "already_truncated_subclass_input_allowed": false,
+    "subgroup_token_input_allowed": false,
+    "malformed_or_out_of_range_action": "IPC_PARSE_HOLD"
+  },
+  "role_evidence": {
+    "source_fields": [
+      "has_inventive",
+      "has_additional"
+    ],
+    "expected_values": "ALL_NULL",
+    "role_inference_allowed": false,
+    "primary_or_inventive_claim_allowed": false,
+    "permitted_term": "CLASSIFICATION_SET_COOCCURRENCE",
+    "non_null_role_value_action": "FAIL_CLOSED_AS_UPSTREAM_CONTRACT_DRIFT"
+  },
+  "application_fold": {
+    "grant_level_operation": "DISTINCT_VALID_IPC_SUBCLASS_SET_PER_RETAINED_GRANT",
+    "application_level_operation": "UNION_DISTINCT_SUBCLASSES_ACROSS_RETAINED_GRANTS",
+    "missing_or_conflicting_application_identity": "APPLICATION_HOLD",
+    "missing_or_conflicting_filing_date": "APPLICATION_HOLD",
+        "fewer_than_two_distinct_valid_subclasses": "NO_PAIR_AFTER_IPC4_DEDUP_REPORTED_IN_APPLICATION_HOLDS",
+    "missing_grant_ipc_coverage": "REPORTED_AS_COVERAGE_LIMITATION_NOT_ZERO",
+    "upstream_invalid_raw_tokens_reconstructable": false
+  },
+  "pair": {
+    "unit": "LEXICOGRAPHICALLY_ORDERED_UNORDERED_PAIR_OF_TWO_DISTINCT_IPC_SUBCLASSES_WITHIN_ONE_APPLICATION_UNION",
+    "key": [
+      "code_a",
+      "code_b"
+    ],
+    "ordering_rule": "code_a < code_b",
+    "self_pair_allowed": false,
+    "portfolio_union_allowed": false,
+    "application_can_belong_to_multiple_pairs": true,
+    "origin_clock": "EARLIEST_ELIGIBLE_UNCONFLICTED_MEMBER_APPLICATION_FILING_DATE",
+    "origin_cohort": "ALL_MEMBER_APPLICATIONS_WITH_FILING_DATE_EQUAL_TO_ORIGIN_DATE",
+    "follow_on_member": "MEMBER_APPLICATION_WITH_FILING_DATE_STRICTLY_AFTER_ORIGIN_DATE",
+    "same_origin_date_member_is_follow_on": false
+  },
+  "support_audit": {
+    "primary_membership_includes_cross_grant_union": true,
+    "modes": {
+      "same_grant": "SAME_GRANT",
+      "cross_grant_union_only": "CROSS_GRANT_UNION_ONLY"
+    },
+    "same_grant_definition": "AT_LEAST_ONE_RETAINED_GRANT_CONTAINS_BOTH_SUBCLASSES",
+    "cross_grant_union_only_definition": "APPLICATION_UNION_CONTAINS_BOTH_SUBCLASSES_AND_NO_SINGLE_RETAINED_GRANT_CONTAINS_BOTH",
+    "modes_are_mutually_exclusive": true,
+    "pair_counts_must_sum_to_application_count": true,
+    "support_mode_is_blocking_gate": false
+  },
+  "trajectory": {
+    "perspective": "FINAL_SNAPSHOT_RETROSPECTIVE",
+    "annual_clock": "APPLICATION_FILING_CALENDAR_YEAR",
+    "annual_count_unit": "DISTINCT_APPLICATION_PAIR_MEMBER",
+    "cumulative_counts_required": true,
+    "annual_support_mode_counts_required": true,
+    "peak_follow_on_year_rule": "MAXIMUM_COUNT_AMONG_EXACT_FILING_DATE_GREATER_THAN_ORIGIN_GROUPED_BY_CALENDAR_YEAR_TIE_EARLIEST_YEAR",
+    "observed_origin_is_global_technology_origin": false,
+    "historical_as_of_ipc_available": false,
+    "final_snapshot_classification_may_reflect_later_reclassification": true
+  },
+  "component_history": {
+    "minimum_completed_calendar_years": 3,
+    "completed_year_test": "ADD_THREE_YEARS_TO_COMPONENT_FIRST_OBSERVED_DATE_LEAP_DAY_SAFE_LESS_THAN_OR_EQUAL_TO_PAIR_ORIGIN_DATE",
+    "minimum_prior_distinct_applications_per_component": 30,
+    "prior_application_rule": "COMPONENT_MEMBER_APPLICATION_WITH_FILING_DATE_STRICTLY_BEFORE_PAIR_ORIGIN_DATE",
+    "history_universe": "ALL_ELIGIBLE_APPLICATIONS_CONTAINING_THE_COMPONENT_SUBCLASS",
+    "count_unit": "DISTINCT_APPLICATION_COMPONENT"
+  },
+  "origin_window": {
+    "start": "2020-01-01",
+    "end": "2024-12-31",
+    "inclusive": true,
+    "pre_window_selected_status": "EARLY_LARGE_TRAJECTORY_REFERENCE",
+    "post_window_status": "IPC4_TRAJECTORY_RIGHT_CENSORED_HOLD"
+  },
+  "member_recency": {
+    "recent_filing_start": "2020-01-01",
+    "recent_filing_end": "2024-12-31",
+    "inclusive": true,
+    "minimum_recent_share": 0.5,
+    "2025_members_enter_total": true,
+    "2025_members_enter_follow_on": true,
+    "2025_members_enter_annual_trajectory": true,
+    "2025_members_enter_primary_recent_cohort": false,
+    "2025_exclusion_reason": "RIGHT_CENSORED_2025_11_SNAPSHOT"
+  },
+  "scale_tiers": {
+    "A": {
+      "minimum_total_applications": 1000,
+      "minimum_follow_on_applications": 500,
+      "minimum_recent_applications": 500
+    },
+    "B": {
+      "minimum_total_applications": 500,
+      "minimum_follow_on_applications": 250,
+      "minimum_recent_applications": 250
+    },
+    "WATCHLIST": {
+      "minimum_total_applications": 200,
+      "minimum_follow_on_applications": 100,
+      "minimum_recent_applications": 100
+    },
+    "assignment": "HIGHEST_SATISFIED_TIER",
+    "all_three_counts_required_within_tier": true,
+    "tier_is_domain_validity_evidence": false,
+    "tier_is_verified_da_benefit": false
+  },
+  "execution_capacity": {
+    "preflight_before_pair_materialization": true,
+    "maximum_subclasses_per_application": 64,
+    "maximum_estimated_application_pair_memberships": 50000000,
+    "maximum_estimated_grant_pair_memberships": 50000000,
+    "pair_membership_estimator": "SUM_K_TIMES_K_MINUS_ONE_DIVIDED_BY_TWO",
+    "default_duckdb_threads": 6,
+    "default_duckdb_memory_limit": "8GB",
+    "default_duckdb_temp_ceiling": "80GB",
+    "minimum_available_disk": "AT_LEAST_CONFIGURED_TEMP_CEILING",
+    "capacity_limits_are_scientific_selection_gates": false,
+    "capacity_override_bound_to_result_identity": true,
+    "failure_action": "FAIL_CLOSED_BEFORE_PAIR_MATERIALIZATION"
+  },
+  "gate_order": [
+    "UPSTREAM_CONTRACT",
+    "APPLICATION_IDENTITY_AND_FILING_DATE",
+    "STRUCTURED_IPC_MAIN_GROUP_PARSE",
+    "APPLICATION_SUBCLASS_UNION_AND_PAIR_DEDUP",
+    "ORIGIN_WINDOW",
+    "COMPONENT_HISTORY",
+    "MEMBER_RECENT_SHARE",
+    "SCALE_TIER"
+  ],
+  "early_reference": {
+    "origin_before": "2020-01-01",
+    "minimum_scale": "WATCHLIST",
+    "recent_share_gate_required": true,
+    "component_history_reported": true,
+    "component_history_promotes_to_candidate": false,
+    "only_permitted_selected_status": "EARLY_LARGE_TRAJECTORY_REFERENCE"
+  },
+  "semantic_heterogeneity_audit": {
+    "population_statuses": [
+      "IPC4_TRAJECTORY_CANDIDATE_A",
+      "IPC4_TRAJECTORY_CANDIDATE_B",
+      "IPC4_TRAJECTORY_WATCHLIST",
+      "EARLY_LARGE_TRAJECTORY_REFERENCE"
+    ],
+    "fixed_seed": "cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1|semantic-review|1",
+    "maximum_applications_per_pair_per_stratum": 5,
+    "sampling_without_replacement": true,
+    "stratum_priority": [
+      "ORIGIN",
+      "PEAK_FOLLOW_ON_YEAR",
+      "RECENT"
+    ],
+    "strata": {
+      "ORIGIN": "FILING_DATE_EQUALS_PAIR_ORIGIN_DATE",
+      "PEAK_FOLLOW_ON_YEAR": "FILING_DATE_AFTER_ORIGIN_AND_FILING_YEAR_EQUALS_DETERMINISTIC_PEAK_FOLLOW_ON_YEAR",
+      "RECENT": "FILING_DATE_IN_2020_2024_AND_NOT_SELECTED_IN_EARLIER_STRATA"
+    },
+    "ordering_digest": "SHA256(FIXED_SEED|PAIR_ID|STRATUM|APPLICATION_ID)",
+    "ordering_tie_breaker": "APPLICATION_ID_ASC",
+    "short_stratum_action": "TAKE_ALL_AND_REPORT_SHORTAGE",
+    "representative_grant_rule": "EARLIEST_PATENT_DATE_THEN_PATENT_ID_ASC",
+    "optional_human_labels": [
+      "COHERENT_WITHIN_PAIR_THEME",
+      "MIXED_OR_MULTIPLE_THEMES",
+      "APPARENTLY_UNRELATED",
+      "TEXT_INSUFFICIENT_HOLD"
+    ],
+    "sample_or_review_changes_structural_gate": false,
+    "sample_proves_semantic_coherence": false
+  },
+  "statuses": {
+    "candidate_a": "IPC4_TRAJECTORY_CANDIDATE_A",
+    "candidate_b": "IPC4_TRAJECTORY_CANDIDATE_B",
+    "watchlist": "IPC4_TRAJECTORY_WATCHLIST",
+    "early_reference": "EARLY_LARGE_TRAJECTORY_REFERENCE",
+    "component_history_hold": "IPC4_TRAJECTORY_COMPONENT_HISTORY_HOLD",
+    "member_recency_fail": "IPC4_TRAJECTORY_MEMBER_RECENCY_FAIL",
+    "right_censored_hold": "IPC4_TRAJECTORY_RIGHT_CENSORED_HOLD",
+    "scale_insufficient": "IPC4_TRAJECTORY_SCALE_INSUFFICIENT",
+    "support_all_same_grant": "ALL_MEMBERS_HAVE_SAME_GRANT_SUPPORT",
+    "support_cross_grant_present": "CROSS_GRANT_UNION_ONLY_PRESENT"
+  },
+  "outputs": {
+    "capacity_preflight": {
+      "path": "capacity-preflight.parquet",
+      "grain": "ONE_RUN_CAPACITY_PREFLIGHT",
+      "required_fields": [
+        "eligible_application_count",
+        "applications_with_valid_ipc",
+        "application_subclass_membership_count",
+        "max_subclasses_per_application",
+        "p50_subclasses_per_application",
+        "p90_subclasses_per_application",
+        "p99_subclasses_per_application",
+        "p999_subclasses_per_application",
+        "estimated_pair_membership_count",
+        "grants_with_valid_ipc",
+        "grant_subclass_membership_count",
+        "max_subclasses_per_grant",
+        "p99_subclasses_per_grant",
+        "estimated_grant_pair_membership_count",
+        "no_pair_application_count",
+        "available_disk_bytes_at_start",
+        "capacity_status"
+      ]
+    },
+    "pair_stats": {
+      "path": "pair-stats.parquet",
+      "grain": "ONE_UNORDERED_IPC_SUBCLASS_PAIR",
+      "key": [
+        "code_a",
+        "code_b"
+      ],
+      "required_fields": [
+        "origin_date",
+        "application_count",
+        "origin_application_count",
+        "follow_on_application_count",
+        "recent_application_count",
+        "code_a_first_observed_date",
+        "code_b_first_observed_date",
+        "code_a_prior_application_count",
+        "code_b_prior_application_count",
+        "same_grant_support_application_count",
+        "cross_grant_union_only_application_count"
+      ]
+    },
+    "pair_gate_ledger": {
+      "path": "pair-gate-ledger.parquet",
+      "grain": "ONE_UNORDERED_IPC_SUBCLASS_PAIR_WITH_GATE_DECISION",
+      "required_fields": [
+        "pair_status",
+        "scale_tier",
+        "component_history_status",
+        "member_recency_status",
+        "recent_application_share",
+        "support_audit_status",
+        "same_grant_support_share",
+        "reason_codes",
+        "support_reason_codes"
+      ]
+    },
+    "annual_trajectory": {
+      "path": "annual-trajectory.parquet",
+      "grain": "ONE_SELECTED_OR_REFERENCE_PAIR_BY_FILING_YEAR",
+      "required_fields": [
+        "filing_year",
+        "application_count",
+        "cumulative_application_count",
+        "same_grant_support_application_count",
+        "cross_grant_union_only_application_count",
+        "primary_recent_cohort_year",
+        "right_censored_year"
+      ]
+    },
+    "selected_pairs_a": {
+      "path": "selected-pairs-a.parquet",
+      "required_status": "IPC4_TRAJECTORY_CANDIDATE_A"
+    },
+    "selected_pairs_b": {
+      "path": "selected-pairs-b.parquet",
+      "required_status": "IPC4_TRAJECTORY_CANDIDATE_B"
+    },
+    "selected_pairs_watchlist": {
+      "path": "selected-pairs-watchlist.parquet",
+      "required_status": "IPC4_TRAJECTORY_WATCHLIST"
+    },
+    "early_large_reference": {
+      "path": "early-large-trajectory-reference.parquet",
+      "required_status": "EARLY_LARGE_TRAJECTORY_REFERENCE"
+    },
+    "application_members": {
+      "path": "application-members.parquet",
+      "grain": "ONE_CANDIDATE_OR_WATCHLIST_PAIR_APPLICATION",
+      "population_statuses": [
+        "IPC4_TRAJECTORY_CANDIDATE_A",
+        "IPC4_TRAJECTORY_CANDIDATE_B",
+        "IPC4_TRAJECTORY_WATCHLIST"
+      ],
+      "early_reference_included": false,
+      "key": [
+        "code_a",
+        "code_b",
+        "application_id"
+      ],
+      "required_fields": [
+        "pair_status",
+        "filing_date",
+        "filing_year",
+        "support_mode",
+        "retained_grant_count",
+        "representative_patent_id",
+        "representative_patent_date",
+        "representative_patent_title"
+      ]
+    },
+    "pair_support_audit": {
+      "path": "pair-support-audit.parquet",
+      "grain": "ONE_SELECTED_OR_REFERENCE_PAIR",
+      "required_fields": [
+        "application_count",
+        "same_grant_support_application_count",
+        "cross_grant_union_only_application_count",
+        "same_grant_support_share",
+        "cross_grant_union_only_share",
+        "support_audit_status"
+      ]
+    },
+    "semantic_review_sample": {
+      "path": "semantic-review-sample.parquet",
+      "grain": "ONE_SELECTED_OR_REFERENCE_PAIR_STRATUM_SAMPLE_APPLICATION",
+      "required_fields": [
+        "pair_status",
+        "sample_stratum",
+        "sample_rank",
+        "sample_digest",
+        "application_id",
+        "filing_date",
+        "support_mode",
+        "representative_patent_id",
+        "representative_patent_title"
+      ]
+    },
+    "application_holds": {
+      "path": "application-holds.parquet",
+      "grain": "ONE_METADATA_HOLD_NO_PAIR_OR_NONEXCLUDING_COVERAGE_LIMIT_APPLICATION",
+      "dispositions": [
+        "APPLICATION_HOLD",
+        "NO_PAIR_AFTER_IPC4_DEDUP",
+        "IPC_COVERAGE_LIMIT"
+      ],
+      "summary_counts_dispositions_separately": true,
+      "schema_valid_when_zero_rows": true
+    },
+    "ipc_parse_holds": {
+      "path": "ipc-parse-holds.parquet",
+      "grain": "ONE_UNEXPECTED_PATENT_MAIN_GROUP_PARSE_FAILURE",
+      "schema_valid_when_zero_rows": true
+    },
+    "run_summary": {
+      "path": "run-summary.json",
+      "required_artifact_descriptor_fields": [
+        "path",
+        "bytes",
+        "sha256",
+        "rows",
+        "schema"
+      ],
+      "required_binding_classes": [
+        "UPSTREAM_GLOBAL_SUMMARY_AND_RECEIPT",
+        "SCIENTIFIC_INPUT_ARTIFACTS",
+        "THRESHOLDS_AND_RESULT_IDENTITY",
+        "METHOD_AND_SCREENING_SPEC",
+        "VARIANT_AND_UPSTREAM_CONTRACT_CODE",
+        "PYPROJECT_AND_UV_LOCK"
+      ]
+    },
+    "result_receipt": {
+      "path_rule": "<RUNTIME_ROOT>/<RESULT_NAME>.receipt.json",
+      "authoritative_internal_path": "<RESULT_ROOT>/result-receipt.json",
+      "sibling_is_no_replace_hard_link": true,
+      "missing_sibling_recovery_requires_full_validation": true,
+      "binds": [
+        "RUN_SUMMARY_PATH_BYTES_SHA256",
+        "INPUT_DIGEST",
+        "ARTIFACT_DESCRIPTOR_DIGEST",
+        "RESULT_IDENTITY"
+      ]
+    }
+  },
+  "sensitivity_configuration": {
+    "strict": {
+      "identity_label": "STRICT_PRE_DATA",
+      "thresholds": "USE_EXACT_VALUES_IN_THIS_SPEC",
+      "run_first": true,
+      "preserve_outputs": true
+    },
+    "threshold_override": {
+      "identity_label": "POST_HOC_OVERRIDE",
+      "separate_result_name_required": true,
+      "changed_fields_required": true,
+      "override_reason_required": true,
+      "strict_parent_identity_required": true,
+      "may_replace_strict_result": false,
+      "interpretation": "EXPLORATORY_SENSITIVITY_ONLY"
+    }
+  },
+  "comparison_boundaries": {
+    "original_main_group_pair": {
+      "counting_unit": "CANONICAL_GRANT_PUBLICATION",
+      "ipc_field_and_granularity": "FULL_IPC_MAIN_GROUP",
+      "membership": "UNORDERED_PAIR_WITHIN_ONE_GRANT"
+    },
+    "d1_primary_main_group_pool": {
+      "counting_unit": "DISTINCT_APPLICATION",
+      "ipc_field_and_granularity": "ONE_STRUCTURED_PRIMARY_IPC_MAIN_GROUP",
+      "membership": "MUTUALLY_EXCLUSIVE_SINGLE_MAIN_GROUP_POOL"
+    },
+    "this_b_variant": {
+      "counting_unit": "DISTINCT_APPLICATION",
+      "ipc_field_and_granularity": "FULL_IPC_STRUCTURED_SUBCLASS",
+      "membership": "NON_EXCLUSIVE_UNORDERED_PAIR_AFTER_CROSS_GRANT_APPLICATION_UNION"
+    },
+    "simultaneously_changed_dimensions": [
+      "CLASSIFICATION_GRANULARITY",
+      "SOURCE_FIELD",
+      "COUNTING_UNIT",
+      "PAIR_CONSTRUCTION",
+      "CROSS_GRANT_HANDLING",
+      "MEMBERSHIP_EXCLUSIVITY"
+    ],
+    "causal_attribution_to_one_design_change_allowed": false
+  },
+  "claim_boundaries": {
+    "may_report_classification_cooccurrence_trajectory": true,
+    "may_report_application_member_scale": true,
+    "may_report_recent_member_count_and_share": true,
+    "may_report_same_grant_and_cross_grant_support": true,
+    "may_report_semantic_heterogeneity_sample_or_audit": true,
+    "selected_pair_is_emerging_technology_domain": false,
+    "selected_pair_is_natural_technology_domain": false,
+    "selected_pair_is_com_domain": false,
+    "observed_origin_is_global_technology_origin": false,
+    "result_reproduces_pezzoni_original_method": false,
+    "selected_set_has_verified_da_benefit": false,
+    "classification_is_historical_as_of": false,
+    "application_count_is_family_or_independent_invention_count": false
+  },
+  "provenance": {
+    "normalized_absolute_paths_required": true,
+    "input_bytes_sha256_rows_schema_required": true,
+    "output_bytes_sha256_rows_schema_required": true,
+    "global_summary_and_receipt_binding_required": true,
+    "method_and_spec_sha256_required": true,
+    "runtime_code_sha256_required": true,
+    "upstream_contract_code_sha256_required": true,
+    "pyproject_sha256_required": true,
+    "uv_lock_sha256_required": true,
+    "thresholds_in_result_identity_required": true,
+    "resume_receipt_required": true,
+    "resume_recomputes_summary_counts": true,
+    "resume_means_completed_result_revalidation": true,
+    "resume_continues_interrupted_duckdb_aggregation": false,
+    "prepublication_binding_revalidation_required": true,
+    "handled_failure_cleans_only_owned_uuid_staging": true,
+    "resume_on_any_binding_or_artifact_drift": false,
+    "overwrite_existing_result_allowed": false
+  }
+}

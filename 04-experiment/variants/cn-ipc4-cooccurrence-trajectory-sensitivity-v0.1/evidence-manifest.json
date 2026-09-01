@@ -1,0 +1,129 @@
+{
+  "schema_version": "cn-ipc4-cooccurrence-trajectory-sensitivity-v0.1/evidence-1",
+  "question": "Can application-level structured IPC subclass co-occurrence trajectories form larger recent-origin candidate target sets for later domain-adaptation experiments while preserving the Pezzoni-inspired trajectory boundary?",
+  "sources": [
+    {
+      "id": "S_B_SUMMARY",
+      "type": "primary_run",
+      "locator": "external-runtime://ipc4-cooccurrence-trajectory-strict-v0.2/run-summary.json#sha256=7f7e993616a826a2b648440528f932e91dbad7021ec8086e5a57d0cdf6625fd4",
+      "supports": ["C_B_RESULT", "C_CAPACITY", "C_EMPTY_CANDIDATE"]
+    },
+    {
+      "id": "S_B_LEDGER",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-cooccurrence-trajectory-strict-v0.2/pair-gate-ledger.parquet#sha256=6a7e08657125baf3febcdc98b270a824f8f8bcdd041554a185c7ee53efcb02f2",
+      "supports": ["C_STRICT_FUNNEL", "C_EARLY_REFERENCES", "C_NO_POST_HOC"]
+    },
+    {
+      "id": "S_B_SAMPLE",
+      "type": "primary_data",
+      "locator": "external-runtime://ipc4-cooccurrence-trajectory-strict-v0.2/semantic-review-sample.parquet#sha256=2450239919f8df07a646029aec35dd972a33fcd592ca749aea56f67d89ebb329",
+      "supports": ["C_SEMANTIC_HETEROGENEITY"]
+    },
+    {
+      "id": "S_D1_APPROVED",
+      "type": "comparator_run",
+      "locator": "external-runtime://main-group-results-approved-v5/run-summary.json#sha256=029cb7190e9558932bfa2c30e224a92bf62ccc804677355d15ce1fd7153a5a19",
+      "supports": ["C_D1_COMPARISON"]
+    },
+    {
+      "id": "S_D1_STRICT",
+      "type": "comparator_run",
+      "locator": "external-runtime://main-group-results-strict-v5/run-summary.json#sha256=691d50e535379fe41c5306290417157c2fff910c8c43e379e60219c5eb4862a2",
+      "supports": ["C_D1_COMPARISON"]
+    },
+    {
+      "id": "S_ORIGINAL_PAIR",
+      "type": "comparator_run",
+      "locator": "external-runtime://community-main-group-pair/results/run-summary.json#sha256=a90bf583d59369bfc90d5337357733d72a5da8954d536bcab878370c07019354",
+      "supports": ["C_ORIGINAL_COMPARISON"]
+    },
+    {
+      "id": "S_PEZZONI",
+      "type": "primary_literature",
+      "locator": "https://doi.org/10.1016/j.respol.2021.104454",
+      "supports": ["C_METHOD_POSITION"]
+    },
+    {
+      "id": "S_WIPO_IPC",
+      "type": "official_standard",
+      "locator": "https://www.wipo.int/en/web/classification-ipc/faq",
+      "supports": ["C_STRUCTURED_IPC4"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C_B_RESULT",
+      "text": "The final strict B run contains 70,908 IPC subclass pairs and 5,649,902 application-pair memberships, but no A, B, or watchlist target-pool status passes.",
+      "source_ids": ["S_B_SUMMARY", "S_B_LEDGER"]
+    },
+    {
+      "id": "C_CAPACITY",
+      "text": "Application-level and retained-grant pair estimates both equal the materialized 5,649,902 rows; maximum subclasses per application is 48 and capacity status is PASS under the frozen 64 and 50,000,000 ceilings.",
+      "source_ids": ["S_B_SUMMARY"]
+    },
+    {
+      "id": "C_EMPTY_CANDIDATE",
+      "text": "The complete strict candidate set is empty and all selected-pair and selected-member artifacts are schema-valid zero-row outputs.",
+      "source_ids": ["S_B_SUMMARY"]
+    },
+    {
+      "id": "C_STRICT_FUNNEL",
+      "text": "Among 14,702 pairs first observable in 2020-2024, no pair reaches the complete 200/100/100 watchlist scale; the largest has 109 total applications and 87 recent applications.",
+      "source_ids": ["S_B_LEDGER"]
+    },
+    {
+      "id": "C_EARLY_REFERENCES",
+      "text": "There are 1,695 pre-2020 early large trajectory references with 1,881,488 overlapping application-pair membership positions; these are comparators rather than strict candidates.",
+      "source_ids": ["S_B_LEDGER"]
+    },
+    {
+      "id": "C_SEMANTIC_HETEROGENEITY",
+      "text": "A title-level review of the fixed samples for the 12 largest early references classifies 7 as mixed or multi-theme and 5 as relatively coherent; this is boundary evidence, not domain validation.",
+      "source_ids": ["S_B_SAMPLE", "S_B_LEDGER"]
+    },
+    {
+      "id": "C_D1_COMPARISON",
+      "text": "D1 strict produces no pool, whereas the explicitly approved operational D1 produces 16 A, 3 B, and 3 watchlist pools with 40,214 unique applications.",
+      "source_ids": ["S_D1_STRICT", "S_D1_APPROVED"]
+    },
+    {
+      "id": "C_ORIGINAL_COMPARISON",
+      "text": "The real original main-group pair comparator produces zero young candidates and 2,291 early mature pairs; its old summary lacks the stronger code, lock, rows, schema, and independent receipt bindings used by B and D1.",
+      "source_ids": ["S_ORIGINAL_PAIR"]
+    },
+    {
+      "id": "C_NO_POST_HOC",
+      "text": "A 100/50/50 post-hoc scale would add only one 109-application pair, and a 50/25/25 scale only eight 52-109 application pairs, so no relaxed run would support the stated goal of a larger target set.",
+      "source_ids": ["S_B_LEDGER", "S_D1_APPROVED"]
+    },
+    {
+      "id": "C_METHOD_POSITION",
+      "text": "The run borrows first-observed combination and subsequent reuse as a bounded trajectory idea but is not a reproduction of the Pezzoni method.",
+      "source_ids": ["S_PEZZONI"]
+    },
+    {
+      "id": "C_STRUCTURED_IPC4",
+      "text": "IPC subclass is a structured level between class and main group; the implementation parses canonical main groups before emitting subclass symbols and never uses blind string truncation.",
+      "source_ids": ["S_WIPO_IPC", "S_B_SUMMARY"]
+    }
+  ],
+  "counterevidence": [
+    "IPC4 coarsening does create 1,695 very large and recently active early references, including individual pairs with more than 90,000 applications.",
+    "The largest strict-origin near miss has 109 applications, 108 follow-ons, and a 79.8 percent recent share, showing trajectory reuse even though the frozen scale gate fails.",
+    "Five of the twelve largest fixed semantic samples are relatively coherent at a method-family or application-theme level.",
+    "D1 approved operational pools are non-empty, demonstrating that the data can support large classification-defined pools under a different non-pair boundary."
+  ],
+  "saturation_note": "The strict result, three comparator states, scale sensitivity counts, artifact audit, and fixed semantic samples all point to the same decision: IPC4 increases mature pair scale but does not create a larger recent-origin candidate set. Further lowering of the scale threshold would only create smaller sets and would not change that decision.",
+  "limitations": [
+    "IPC assignments are from a final snapshot rather than historical as-of observations.",
+    "The 1985 left boundary and 2025.11 right censoring limit origin and recency interpretation.",
+    "Applications are not folded to patent families or earliest global priority.",
+    "Full-IPC role fields are null, so inventive and additional classifications cannot be distinguished.",
+    "Early-reference membership totals overlap across pairs and are not a cross-pair unique-application count.",
+    "The human semantic audit covers the twelve largest fixed title samples, not all 1,695 early references or full claims text.",
+    "No downstream domain-adaptation model or negative-transfer test was run.",
+    "The original pair comparator has weaker provenance than the B and D1 receipts."
+  ],
+  "decision": "Do not promote strict B as a source of larger recent-origin DA target pools. Retain B as a negative sensitivity and mature-pair comparator, and use the explicitly approved D1 pools for any downstream DA experiment unless a new, separately preregistered question intentionally drops the recent-origin construct."
+}
